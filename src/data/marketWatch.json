@@ -1,0 +1,34 @@
+{
+    "timestamp": "2 Apr, 11:20 AM",
+    "isLive": true,
+    "indices": [
+      {
+        "name": "Sensex",
+        "value": "76,457.01",
+        "change": "+503.47",
+        "changePercentage": "0.67",
+        "trend": "up"
+      },
+      {
+        "name": "Nifty 50",
+        "value": "23,269.25",
+        "change": "+103.55",
+        "changePercentage": "0.45",
+        "trend": "up"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Share Search",
+        "action": "shareSearch"
+      },
+      {
+        "name": "News",
+        "action": "marketNews"
+      },
+      {
+        "name": "Markets Today",
+        "action": "marketsToday"
+      }
+    ]
+  }

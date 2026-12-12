@@ -1,0 +1,98 @@
+{
+    "featuredNews": {
+      "id": "waqf-bill-live",
+      "title": "Waqf Amendment Bill to be introduced in Lok Sabha shortly: Kiren Rijiju says, 'political, religious leaders misguiding Muslims; Oppn opposing it for vote bank'",
+      "isLive": true,
+      "category": "National",
+      "image": "https://via.placeholder.com/400x200",
+      "hasVideo": true,
+      "videoDuration": "0:34",
+      "isHighlighted": true
+    },
+    "newsList": [
+      {
+        "id": "us-tariffs",
+        "title": "US to impose reciprocal tariffs today: Trump to announce at 'Make America Wealthy Again' event; White House says tariffs will take effect immediately",
+        "category": "International",
+        "image": "https://via.placeholder.com/120x80",
+        "hasVideo": true,
+        "videoDuration": "0:57",
+        "isHighlighted": true
+      },
+      {
+        "id": "rajasthan-rain",
+        "title": "Rain, storm likely in 15 Rajasthan districts tomorrow: Weather to change on April 5; heatwave alert issued",
+        "category": "Rajasthan",
+        "image": "https://via.placeholder.com/120x80",
+        "hasVideo": true,
+        "videoDuration": "0:37",
+        "isHighlighted": false
+      },
+      {
+        "id": "cricket-worldcup",
+        "title": "14 years since India's World Cup Glory: From Gambhir's 97 to Dhoni's winning six, revisiting iconic moments from the 2011 triumph",
+        "category": "Sports",
+        "image": "https://via.placeholder.com/120x80",
+        "hasVideo": false,
+        "isHighlighted": false
+      },
+      {
+        "id": "ipl-preview",
+        "title": "RCB vs GT, IPL 2025 match 14, preview: Can Gujarat halt the winning juggernaut of Bengaluru? Predict the top run-scorer, POTM in poll",
+        "category": "IPL 2025",
+        "image": "https://via.placeholder.com/120x80",
+        "hasVideo": false,
+        "tag": {
+          "text": "Bhaskar IPL Poll",
+          "type": "red"
+        },
+        "isHighlighted": false
+      },
+      {
+        "id": "rajasthan-murder",
+        "title": "Rajasthan tense over youth's suspicious death in Gujarat: BJP MLA's family accused of murder; Jat community demands CBI probe",
+        "category": "Rajasthan",
+        "image": "https://via.placeholder.com/120x80",
+        "hasVideo": true,
+        "videoDuration": "0:54",
+        "tag": {
+          "text": "Ground Report",
+          "type": "red"
+        },
+        "isHighlighted": false
+      },
+      {
+        "id": "waqf-explained",
+        "title": "14 major changes in Waqf law: Women, non-Muslims to join waqf boards; here's why Muslims are opposing it",
+        "category": "Originals",
+        "image": "https://via.placeholder.com/120x80",
+        "hasVideo": false,
+        "tag": {
+          "text": "Explained",
+          "type": "orange"
+        },
+        "isHighlighted": false
+      },
+      {
+        "id": "autism-day",
+        "title": "World Autism Awareness Day 2025: The role of AI and technology in Autism therapy; how technology is making a difference",
+        "category": "Tech & Science",
+        "image": "https://via.placeholder.com/120x80",
+        "hasVideo": true,
+        "videoDuration": "0:43",
+        "isHighlighted": false
+      }
+      
+    ],
+    "moreNews": [
+    {
+      "id": "additional-news-1",
+      "title": "Sample additional news item",
+      "category": "International",
+      "image": "https://via.placeholder.com/120x80",
+      "hasVideo": false,
+      "isHighlighted": false
+    }
+    
+  ]
+  }

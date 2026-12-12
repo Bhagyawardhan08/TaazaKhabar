@@ -1,0 +1,134 @@
+[
+    {
+      "id": 1,
+      "name": "Rajasthan",
+      "cities": [
+        "Jaipur",
+        "Udaipur",
+        "Jodhpur",
+        "Ajmer",
+        "Kota"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Madhya Pradesh",
+      "cities": [
+        "Bhopal",
+        "Indore",
+        "Jabalpur",
+        "Gwalior",
+        "Ujjain"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Gujarat",
+      "cities": [
+        "Ahmedabad",
+        "Surat",
+        "Vadodara",
+        "Rajkot",
+        "Gandhinagar"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Uttar Pradesh",
+      "cities": [
+        "Lucknow",
+        "Kanpur",
+        "Varanasi",
+        "Agra",
+        "Prayagraj"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Bihar",
+      "cities": [
+        "Patna",
+        "Gaya",
+        "Muzaffarpur",
+        "Bhagalpur",
+        "Darbhanga"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "New Delhi",
+      "cities": [
+        "New Delhi",
+        "Delhi Cantonment",
+        "Karol Bagh",
+        "Connaught Place",
+        "Dwarka"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Maharashtra",
+      "cities": [
+        "Mumbai",
+        "Pune",
+        "Nagpur",
+        "Nashik",
+        "Aurangabad"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "West Bengal",
+      "cities": [
+        "Kolkata",
+        "Howrah",
+        "Durgapur",
+        "Asansol",
+        "Siliguri"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Karnataka",
+      "cities": [
+        "Bengaluru",
+        "Mysuru",
+        "Hubli",
+        "Mangaluru",
+        "Belagavi"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Chhattisgarh",
+      "cities": [
+        "Raipur",
+        "Bhilai",
+        "Bilaspur",
+        "Korba",
+        "Durg"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Jharkhand",
+      "cities": [
+        "Ranchi",
+        "Jamshedpur",
+        "Dhanbad",
+        "Bokaro",
+        "Hazaribagh"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Haryana",
+      "cities": [
+        "Gurugram",
+        "Faridabad",
+        "Panipat",
+        "Ambala",
+        "Karnal"
+      ]
+    }
+  ]

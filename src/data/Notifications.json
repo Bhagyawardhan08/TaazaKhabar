@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "Breaking News: Tech Discovery in 2025",
+    "description": "A major breakthrough in AI technology has been announced.",
+    "timestamp": "2025-03-03T12:00:00Z",
+    "image": "https://cdn.pixabay.com/photo/2018/05/28/09/32/technology-3435575_640.jpg",
+    "content": "In a groundbreaking announcement, scientists have unveiled a significant advancement in Artificial Intelligence. This new technology promises to revolutionize industries and change how we interact with machines. More details to follow...",
+    "tags": ["Technology"]
+  },
+  {
+    "id": 2,
+    "title": "SpaceX Plans Mars Mission",
+    "description": "Elon Musk reveals new details about the 2030 Mars mission.",
+    "timestamp": "2025-03-04T10:00:00Z",
+    "image": "https://cdn.pixabay.com/photo/2020/09/14/00/28/plane-5569624_640.jpg",
+    "content": "Elon Musk has presented an ambitious timeline and innovative strategies for the 2030 Mars mission. The plan includes reusable spacecraft and in-situ resource utilization. Read on for an exclusive interview...",
+    "tags": ["SpaceX"]
+  },
+  {
+    "id": 3,
+    "title": "Stock Market Hits Record High",
+    "description": "The global stock market reaches an all-time high amid strong economic growth.",
+    "timestamp": "2025-03-05T08:30:00Z",
+    "image": "https://cdn.pixabay.com/photo/2021/06/27/08/19/stock-market-6368031_640.jpg",
+    "content": "Fueled by robust economic growth and investor confidence, the global stock market has surged to unprecedented levels. Experts predict continued growth, but caution against potential corrections. Full analysis inside...",
+    "tags": ["Stock Market"]
+  },
+  {
+    "id": 4,
+    "title": "New Renewable Energy Source Discovered",
+    "description": "Scientists develop a breakthrough in sustainable energy using ocean waves.",
+    "timestamp": "2025-03-06T14:20:00Z",
+    "image": "https://cdn.pixabay.com/photo/2017/03/28/12/05/windmills-2181904_640.jpg",
+    "content": "A team of researchers has achieved a major milestone in renewable energy by harnessing the power of ocean waves. This breakthrough could provide a clean and sustainable energy source for coastal regions. Learn more about this innovation...",
+    "tags": ["Sustainability"]
+  },
+  {
+    "id": 5,
+    "title": "Apple Unveils Next-Gen iPhone",
+    "description": "Apple introduces a revolutionary iPhone with AI-powered features.",
+    "timestamp": "2025-03-07T09:45:00Z",
+    "image": "https://cdn.pixabay.com/photo/2014/12/10/12/26/iphone-563067_640.jpg",
+    "content": "Apple's latest iPhone boasts cutting-edge AI capabilities, a redesigned interface, and enhanced security features. The new device is set to redefine the smartphone experience. Get the first look...",
+    "tags": ["Apple"]
+  },
+  {
+    "id": 6,
+    "title": "NASA Confirms Water on Exoplanet",
+    "description": "Astronomers detect water in the atmosphere of a distant exoplanet.",
+    "timestamp": "2025-03-08T16:10:00Z",
+    "image": "https://cdn.pixabay.com/photo/2015/02/02/19/31/nasa-621411_640.jpg",
+    "content": "In an astounding discovery, NASA has confirmed the presence of water vapor in the atmosphere of a distant exoplanet. This finding raises new possibilities for the existence of extraterrestrial life. Explore the implications...",
+    "tags": [ "Space Exploration"]
+  }
+]

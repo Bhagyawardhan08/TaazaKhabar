@@ -1,0 +1,482 @@
+[
+  {
+    "id": 1,
+    "title": "Breaking News: AI Advancements",
+    "content": "AI advancements are revolutionizing various sectors, from healthcare to finance. Discover the latest developments in AI and their potential impact on society. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2022/04/04/16/42/technology-7111804_640.jpg",
+    "date": "2025-03-18",
+    "categories": "Tech",
+    "description": "AI saw advancements in areas like conversational AI, customer service, edge computing, and cybersecurity.",
+    "source": "Tech News Today",
+    "references": [
+      {
+        "title": "MIT Technology Review: The State of AI",
+        "url": "https://wp.technologyreview.com/wp-content/uploads/2025/03/therabot.jpg?fit=800,9999",
+        "image": "https://news.mit.edu/sites/default/files/images/2023/MIT-State-of-AI-01_0.jpg",
+        "contentSnippet": "Explore the current state of artificial intelligence and its impact on various industries in this comprehensive review."
+      },
+      {
+        "title": "Forbes: AI in Business",
+        "url": "https://www.forbes.com/sites/bernardmarr/2023/02/15/artificial-intelligence-in-business-trends-and-predictions-for-2023/?sh=461489bb54e9",
+        "image": "https://imageio.forbes.com/specials-images/imageserve/63ef439efc4c258a81040a36/AI-in-Business/0x0.jpg?format=jpg&crop=1447,814,x0,y135,safe&width=1200",
+        "contentSnippet": "Discover the latest trends and predictions for artificial intelligence in business for 2023 and beyond."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Global Economy: Stocks Surge",
+    "content": "The global stock market is experiencing a significant surge, driven by positive economic indicators and investor confidence. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2017/09/07/08/54/money-2724241_640.jpg",
+    "date": "2025-03-17",
+    "categories": "Popular",
+    "description": "Investors react positively to new economic policies, pushing stocks to new highs.",
+    "source": "Financial Times",
+    "references": [
+      {
+        "title": "Yahoo Finance: Market News",
+        "url": "https://finance.yahoo.com/",
+        "image": "https://s.yimg.com/cv/apiv2/default/icons/favicon_y19_32x32_custom.svg",
+        "contentSnippet": "Get the latest stock market news, quotes, and financial analysis from Yahoo Finance."
+      },
+      {
+        "title": "Bloomberg: Global Markets",
+        "url": "https://www.bloomberg.com/markets/global-markets",
+        "image": "https://assets.bwbx.io/s3/favicon/v2/favicons/favicon-196x196.png",
+        "contentSnippet": "Stay informed about global markets, finance, business, and investment news from Bloomberg."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Health Alert: New Virus Variant",
+    "content": "Health officials are monitoring a new variant of the flu virus that is spreading rapidly. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2015/02/26/15/40/doctor-650534_640.jpg",
+    "date": "2025-03-16",
+    "categories": "Healthy",
+    "description": "The new variant is highly contagious, prompting health organizations to urge caution.",
+    "source": "Medical News Daily",
+    "references": [
+      {
+        "title": "World Health Organization",
+        "url": "https://www.who.int/",
+        "image": "https://www.who.int/ResourcePackages/WHO/assets/dist/images/logos/en/h-logo-blue.svg",
+        "contentSnippet": "The World Health Organization provides global health information, guidelines, and resources."
+      },
+      {
+        "title": "Centers for Disease Control",
+        "url": "https://www.cdc.gov/",
+        "image": "https://www.cdc.gov/TemplatePackage/4.0/assets/images/favicon.ico",
+        "contentSnippet": "The CDC offers health information, data, and resources to protect public health in the United States."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Space Exploration: New Discoveries",
+    "content": "Scientists have made groundbreaking discoveries about distant planets, furthering our understanding of the universe. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2024/03/28/20/15/astronaut-8661613_640.jpg",
+    "date": "2025-03-15",
+    "categories": "Science",
+    "description": "A new study reveals insights into the formation of galaxies and the potential for life beyond Earth.",
+    "source": "Space Journal",
+    "references": [
+      {
+        "title": "NASA",
+        "url": "https://www.nasa.gov/",
+        "image": "https://www.nasa.gov/wp-content/themes/nasa/assets/favicons/apple-touch-icon.png",
+        "contentSnippet": "Explore the universe with NASA's latest discoveries, images, and information about space exploration."
+      },
+      {
+        "title": "European Space Agency",
+        "url": "https://www.esa.int/",
+        "image": "https://www.esa.int/var/esa/storage/images/esa_section/img/content_node_image/374563-4-eng-GB/ESA_Section_node.png",
+        "contentSnippet": "The European Space Agency is dedicated to the exploration of space, providing information on missions, science, and technology."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Sports: Local Team Wins Championship",
+    "content": "The local sports team has won the championship, bringing joy and celebration to the community. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2023/08/27/00/08/cycling-8215968_640.jpg",
+    "date": "2025-03-14",
+    "categories": "Sports",
+    "description": "The team's victory sparks celebrations and unity among fans and community members.",
+    "source": "Sports Daily",
+    "references": [
+      {
+        "title": "ESPN",
+        "url": "https://www.espn.com/",
+        "image": "https://a.espncdn.com/favicon.ico",
+        "contentSnippet": "Get the latest sports news, scores, highlights, and analysis from ESPN."
+      },
+      {
+        "title": "BBC Sport",
+        "url": "https://www.bbc.com/sport",
+        "image": "https://www.bbc.com/favicon.ico",
+        "contentSnippet": "Stay up-to-date with the latest sports news, results, and analysis from BBC Sport."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Breaking News: AI Advancements",
+    "content": "AI advancements are revolutionizing various sectors, from healthcare to finance. Discover the latest developments in AI and their potential impact on society. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2022/04/04/16/42/technology-7111801_640.jpg",
+    "date": "2025-03-18",
+    "categories": "Tech",
+    "description": "AI saw advancements in areas like conversational AI, customer service, edge computing, and cybersecurity.",
+    "source": "Tech News Today",
+    "references": [
+      {
+        "title": "MIT Technology Review: The State of AI",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "image": "https://news.mit.edu/sites/default/files/images/2023/MIT-State-of-AI-01_0.jpg",
+        "contentSnippet": "Explore the current state of artificial intelligence and its impact on various industries in this comprehensive review."
+      },
+      {
+        "title": "Forbes: AI in Business",
+        "url": "https://www.forbes.com/sites/bernardmarr/2023/02/15/artificial-intelligence-in-business-trends-and-predictions-for-2023/?sh=461489bb54e9",
+        "image": "https://imageio.forbes.com/specials-images/imageserve/63ef439efc4c258a81040a36/AI-in-Business/0x0.jpg?format=jpg&crop=1447,814,x0,y135,safe&width=1200",
+        "contentSnippet": "Discover the latest trends and predictions for artificial intelligence in business for 2023 and beyond."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Global Economy: Stocks Surge",
+    "content": "The global stock market is experiencing a significant surge, driven by positive economic indicators and investor confidence. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnf8c3RvY2slMjBtYXJrZXR8ZW58MHx8MHx8fDA%3D",
+    "date": "2025-03-17",
+    "categories": "Popular",
+    "description": "Investors react positively to new economic policies, pushing stocks to new highs.",
+    "source": "Financial Times",
+    "references": [
+      {
+        "title": "Yahoo Finance: Market News",
+        "url": "https://finance.yahoo.com/",
+        "image": "https://s.yimg.com/cv/apiv2/default/icons/favicon_y19_32x32_custom.svg",
+        "contentSnippet": "Get the latest stock market news, quotes, and financial analysis from Yahoo Finance."
+      },
+      {
+        "title": "Bloomberg: Global Markets",
+        "url": "https://www.bloomberg.com/markets/global-markets",
+        "image": "https://assets.bwbx.io/s3/favicon/v2/favicons/favicon-196x196.png",
+        "contentSnippet": "Stay informed about global markets, finance, business, and investment news from Bloomberg."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Health Alert: New Virus Variant",
+    "content": "Health officials are monitoring a new variant of the flu virus that is spreading rapidly. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2020/02/10/04/56/virus-4835301_640.jpg",
+    "date": "2025-03-16",
+    "categories": "Healthy",
+    "description": "The new variant is highly contagious, prompting health organizations to urge caution.",
+    "source": "Medical News Daily",
+    "references": [
+      {
+        "title": "World Health Organization",
+        "url": "https://www.who.int/",
+        "image": "https://www.who.int/ResourcePackages/WHO/assets/dist/images/logos/en/h-logo-blue.svg",
+        "contentSnippet": "The World Health Organization provides global health information, guidelines, and resources."
+      },
+      {
+        "title": "Centers for Disease Control",
+        "url": "https://www.cdc.gov/",
+        "image": "https://www.cdc.gov/TemplatePackage/4.0/assets/images/favicon.ico",
+        "contentSnippet": "The CDC offers health information, data, and resources to protect public health in the United States."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Space Exploration: New Discoveries",
+    "content": "Scientists have made groundbreaking discoveries about distant planets, furthering our understanding of the universe. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnf8c3RvY2slMjBtYXJrZXR8ZW58MHx8MHx8fDA%3D",
+    "date": "2025-03-15",
+    "categories": "Science",
+    "description": "A new study reveals insights into the formation of galaxies and the potential for life beyond Earth.",
+    "source": "Space Journal",
+    "references": [
+      {
+        "title": "NASA",
+        "url": "https://www.nasa.gov/",
+        "image": "https://www.nasa.gov/wp-content/themes/nasa/assets/favicons/apple-touch-icon.png",
+        "contentSnippet": "Explore the universe with NASA's latest discoveries, images, and information about space exploration."
+      },
+      {
+        "title": "European Space Agency",
+        "url": "https://www.esa.int/",
+        "image": "https://www.esa.int/var/esa/storage/images/esa_section/img/content_node_image/374563-4-eng-GB/ESA_Section_node.png",
+        "contentSnippet": "The European Space Agency is dedicated to the exploration of space, providing information on missions, science, and technology."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Global Art Scene Booming",
+    "content": "The global art scene is experiencing a renaissance, with record sales and increased interest in contemporary art. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTh8fGFydHxlbnwwfHwwfHx8fHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+    "date": "2025-03-09",
+    "categories": "Culture",
+    "description": "New galleries and museums are opening around the world to showcase emerging talents.",
+    "source": "Art World Magazine",
+    "references": [
+      {
+        "title": "The Art Newspaper",
+        "url": "https://www.theartnewspaper.com/",
+        "image": "https://www.theartnewspaper.com/static/theartnewspaper/img/favicons/favicon-32x32.png",
+        "contentSnippet": "Get the latest international art news and expert commentary on art market trends and exhibitions."
+      },
+      {
+        "title": "Artnet",
+        "url": "https://www.artnet.com/",
+        "image": "https://d7hftxdivxxvm.cloudfront.net/?height=630&quality=80&resize_to=fit&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2FpU-vFWRXoAexjX9H9yRBSA%2Fsource.jpg&width=1200",
+        "contentSnippet": "Explore the world of art with artnet's news, analysis, price database, and online art auctions."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "AI-Powered Personalized Education",
+    "content": "Artificial intelligence is enabling personalized education, tailoring learning experiences to individual student needs. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2022/04/04/16/42/technology-7111801_640.jpg",
+    "date": "2025-03-08",
+    "categories": "Tech",
+    "description": "AI tutors are providing customized support to students, improving learning outcomes.",
+    "source": "EdTech News",
+    "references": [
+      {
+        "title": "EdSurge",
+        "url": "https://www.edsurge.com/",
+        "image": "https://edsurge.imgix.net/uploads/news/article/1630671719-1920x1080.png?auto=compress%2Cformat&w=640&h=360&fit=crop",
+        "contentSnippet": "Read news and analysis about the impact of technology on education, including personalized learning and AI tutors."
+      },
+      {
+        "title": "THE Journal",
+        "url": "https://thejournal.com/",
+        "image": "https://thejournal.com/-/media/EDU/THEJournal/THEJournal_FooterLogo.png",
+        "contentSnippet": "Stay informed about educational technology and its role in transforming teaching and learning."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Record Profits for Clean Energy Companies",
+    "content": "Clean energy companies are reporting record profits as demand for sustainable solutions continues to grow. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2018/01/05/07/16/person-3062271_640.jpg",
+    "date": "2025-03-07",
+    "categories": "Popular",
+    "description": "Investors are increasingly drawn to the clean energy sector's strong growth potential.",
+    "source": "Sustainable Journal",
+    "references": [
+      {
+        "title": "Renewable Energy World",
+        "url": "https://www.renewableenergyworld.com/",
+        "image": "https://www.renewableenergyworld.com/wp-content/uploads/2019/07/rew-logo-400x133.png",
+        "contentSnippet": "Find the latest news, analysis, and insights into the renewable energy industry and sustainable technologies."
+      },
+      {
+        "title": "GreenBiz",
+        "url": "https://www.greenbiz.com/",
+        "image": "https://www.greenbiz.com/sites/all/themes/gbz/images/greenbiz_logo.svg",
+        "contentSnippet": "Explore sustainable business practices, clean technology innovation, and corporate responsibility trends."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Global Effort to Combat Antibiotic Resistance",
+    "content": "A global initiative has been launched to address the growing threat of antibiotic resistance. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://images.unsplash.com/photo-1505751172876-05973a611294?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTR8fGFudGliaW90aWNzJTIwcmVzaXN0YW5jZXxlbnwwfHwwfHx8fHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+    "date": "2025-03-06",
+    "categories": "Healthy",
+    "description": "The initiative aims to develop new antibiotics and promote responsible use of existing ones.",
+    "source": "WHO",
+    "references": [
+      {
+        "title": "Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/drugresistance/index.html",
+        "image": "https://www.cdc.gov/TemplatePackage/4.0/assets/images/favicon.ico",
+        "contentSnippet": "Explore resources on antibiotic resistance, infection control, and prevention strategies from the CDC."
+      },
+      {
+        "title": "National Institute of Allergy and Infectious Diseases (NIAID)",
+        "url": "https://www.niaid.nih.gov/research/antimicrobial-resistance",
+        "image": "https://www.niaid.nih.gov/sites/default/files/NIAID_Logo.svg",
+        "contentSnippet": "Learn about NIAID's research efforts to combat antimicrobial resistance and develop new therapies."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Breakthrough in Quantum Computing",
+    "content": "Scientists have achieved a major breakthrough in quantum computing, bringing the technology closer to practical applications. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2024/12/07/08/47/artificial-9250465_640.jpg",
+    "date": "2025-03-05",
+    "categories": "Science",
+    "description": "The breakthrough could revolutionize fields like cryptography and materials science.",
+    "source": "Quantum Tech News",
+    "references": [
+      {
+        "title": "Nature: Quantum Information",
+        "url": "https://www.nature.com/npjqi/",
+        "image": "https://www.nature.com/assets/favicons/favicon.ico",
+        "contentSnippet": "Discover the latest research on quantum information, quantum computing, and related topics in this Nature journal."
+      },
+      {
+        "title": "ScienceDaily: Quantum Computing",
+        "url": "https://www.sciencedaily.com/news/matter_energy/quantum_computing/",
+        "image": "https://www.sciencedaily.com/images/ScienceDaily-logo.jpg",
+        "contentSnippet": "Stay informed about the latest quantum computing news, breakthroughs, and research from ScienceDaily."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "New Stadium Opens in City Center",
+    "content": "A state-of-the-art stadium has opened in the city center, promising to be a major hub for sports and entertainment. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2019/01/24/09/37/football-stadium-3952062_640.jpg",
+    "date": "2025-03-04",
+    "categories": "Sports",
+    "description": "The stadium features cutting-edge technology and enhanced fan experience.",
+    "source": "Local Sports Daily",
+    "references": [
+      {
+        "title": "Stadiums of the World",
+        "url": "https://www.stadiumsoftheworld.com/",
+        "image": "https://www.stadiumsoftheworld.com/images/logo.png",
+        "contentSnippet": "Explore detailed information, photos, and facts about stadiums around the world."
+      },
+      {
+        "title": "Sports Business Journal",
+        "url": "https://www.sportsbusinessjournal.com/",
+        "image": "https://www.sportsbusinessjournal.com/favicon.ico",
+        "contentSnippet": "Stay up-to-date with the latest sports business news, trends, and insights from Sports Business Journal."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "AI Assisting in Disaster Relief Efforts",
+    "content": "Artificial intelligence is playing a crucial role in disaster relief efforts, helping to coordinate resources and identify those in need. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2024/04/01/13/21/ai-generated-8668923_640.jpg",
+    "date": "2025-03-03",
+    "categories": "Tech",
+    "description": "AI algorithms are analyzing data to optimize the distribution of aid and support rescue teams.",
+    "source": "Tech for Good News",
+    "references": [
+      {
+        "title": "AI for Good Global Summit",
+        "url": "https://aiforgood.itu.int/",
+        "image": "https://aiforgood.itu.int/wp-content/uploads/2023/01/AI-For-Good-Logo_Horizontal-White-Text.svg",
+        "contentSnippet": "Join the AI for Good Global Summit to learn about how AI can accelerate progress toward the UN Sustainable Development Goals."
+      },
+      {
+        "title": "United Nations Office for Disaster Risk Reduction (UNDRR)",
+        "url": "https://www.undrr.org/",
+        "image": "https://www.undrr.org/sites/default/files/UNDRR_Logo_Blue.png",
+        "contentSnippet": "Explore resources and initiatives for disaster risk reduction and resilience from the United Nations."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Global Trade Agreements Under Review",
+    "content": "Several global trade agreements are under review amid concerns about fair trade practices and economic equity. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2016/02/09/19/33/un-1190183_640.jpg",
+    "date": "2025-03-02",
+    "categories": "Popular",
+    "description": "Negotiations are underway to address imbalances and promote sustainable trade relations.",
+    "source": "International Journal",
+    "references": [
+      {
+        "title": "World Trade Organization (WTO)",
+        "url": "https://www.wto.org/",
+        "image": "https://www.wto.org/images/wto_logo_anim_e.gif",
+        "contentSnippet": "The World Trade Organization (WTO) deals with the global rules of trade between nations."
+      },
+      {
+        "title": "United Nations Conference on Trade and Development (UNCTAD)",
+        "url": "https://unctad.org/",
+        "image": "https://unctad.org/sites/default/files/styles/standard_thumbnail/public/2022-11/UNCTAD-logo-blue.png?itok=wJvUe5xl",
+        "contentSnippet": "UNCTAD promotes trade and development, particularly for developing countries."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "New Mental Health App Launched",
+    "content": "A new mobile app aims to provide accessible mental health support and resources to individuals in need. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+    "image": "https://cdn.pixabay.com/photo/2022/12/12/19/45/social-media-7651798_640.png",
+    "date": "2025-03-01",
+    "categories": "Healthy",
+    "description": "The app offers guided meditations, counseling services, and personalized support.",
+    "source": "Mental Health Today",
+    "references": [
+      {
+        "title": "National Institute of Mental Health (NIMH)",
+        "url": "https://www.nimh.nih.gov/",
+        "image": "https://www.nimh.nih.gov/sites/default/files/styles/large/public/2023-07/NIMH_Logo.png?itok=OKv2jT9m",
+        "contentSnippet": "NIMH is the lead federal agency for research on mental disorders."
+      },
+      {
+        "title": "Mental Health America (MHA)",
+        "url": "https://www.mhanational.org/",
+        "image": "https://www.mhanational.org/sites/default/files/mha_logo_color.png",
+        "contentSnippet": "MHA addresses all aspects of mental health and its effects nationwide."
+      }
+    ]
+  },
+    {
+      "id": 19,
+      "title": "Astronomers Discover New Exoplanet",
+      "content": "Astronomers have discovered a new exoplanet that may have the potential to support life, sparking excitement in the scientific community. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+      "image": "https://cdn.pixabay.com/photo/2023/07/18/21/40/astronaut-8135690_640.jpg",
+      "date": "2025-02-28",
+      "categories": "Science",
+      "description": "Further research is planned to study the exoplanet's atmosphere and potential habitability.",
+      "source": "Space Exploration Journal",
+      "references": [
+        {
+          "title": "NASA Exoplanet Exploration",
+          "url": "https://exoplanets.nasa.gov/",
+          "image": "https://exoplanets.nasa.gov/apple-touch-icon.png",
+          "contentSnippet": "Explore exoplanets, their discovery, and the search for habitable worlds with NASA's Exoplanet Exploration program."
+        },
+        {
+          "title": "The Extrasolar Planets Encyclopaedia",
+          "url": "http://exoplanet.eu/",
+          "image": "http://exoplanet.eu/static/img/logo_square.png",
+          "contentSnippet": "Discover a comprehensive catalogue of extrasolar planets, including their properties and discovery methods."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Sustainable Farming Practices on the Rise",
+      "content": "Farmers around the world are increasingly adopting sustainable farming practices to protect the environment and ensure long-term food security. Experts believe this trend will continue, bringing transformative changes. Businesses are investing heavily in this area to stay competitive. Moreover, governments worldwide are enacting policies to regulate these advancements. This has led to an increase in research and innovation. The future looks promising as new applications emerge daily.",
+      "image": "https://cdn.pixabay.com/photo/2017/10/18/20/55/agriculture-2864623_640.jpg",
+      "date": "2025-02-27",
+      "categories": "Popular",
+      "description": "Techniques like crop rotation, reduced tillage, and integrated pest management are gaining popularity.",
+      "source": "Agriculture Today",
+      "references": [
+        {
+          "title": "Food and Agriculture Organization of the United Nations (FAO)",
+          "url": "http://www.fao.org/sustainable-development-goals/indicators/241/en/",
+          "image": "http://www.fao.org/templates/default/images/FAOlogo.jpg",
+          "contentSnippet": "Learn about sustainable agriculture and the UN's efforts to promote food security and environmental protection."
+        },
+        {
+          "title": "Sustainable Agriculture Research & Education (SARE)",
+          "url": "https://www.sare.org/",
+          "image": "https://www.sare.org/wp-content/uploads/SARE_logo.png",
+          "contentSnippet": "Discover resources and research on sustainable agriculture practices for farmers and educators."
+        }
+      ]
+      }
+  ]

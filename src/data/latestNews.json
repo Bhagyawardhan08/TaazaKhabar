@@ -1,0 +1,212 @@
+[
+    {
+      "id": "1",
+      "headline": "India Launches Ambitious Solar Energy Mission",
+      "title": "Government Unveils ₹1.2 Lakh Crore Solar Initiative",
+      "content": "In a bold move towards renewable energy, the Government of India has announced a ₹1.2 lakh crore solar energy mission...",
+      "images": ["https://cdn.pixabay.com/photo/2019/10/04/09/47/photovoltaic-4525178_1280.jpg"],
+      "date": "2025-04-09",
+      "categories": ["Environment", "Government", "Technology"],
+      "description": "India announces a ₹1.2 lakh crore solar energy mission to boost renewable energy and local manufacturing.",
+      "author": "Aarav Mehta"
+    },
+    {
+      "id": "2",
+      "headline": "Chandrayaan-4 Cleared for Launch in 2026",
+      "title": "ISRO Sets Eyes on Moon’s South Pole Again with Chandrayaan-4",
+      "content": "The Indian Space Research Organisation (ISRO) has received the green light from the central government for Chandrayaan-4...",
+      "images": ["https://images.pexels.com/photos/2166/flight-sky-earth-space.jpg?auto=compress&cs=tinysrgb&w=600"],
+      "date": "2025-04-09",
+      "categories": ["Science", "Space", "India"],
+      "description": "ISRO gets approval for Chandrayaan-4 lunar mission, targeting early 2026 for launch.",
+      "author": "Nisha Reddy"
+    },
+    {
+      "id": "3",
+      "headline": "Mumbai Records Highest Summer Temperature in Decade",
+      "title": "Heatwave Grips Mumbai: Temperatures Soar to 42°C",
+      "content": "Mumbai witnessed its highest temperature in 10 years, reaching a scorching 42°C on Tuesday...",
+      "images": ["https://images.unsplash.com/photo-1678539975287-e99097fca99f?q=80&w=1931&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"],
+      "date": "2025-04-09",
+      "categories": ["Weather", "Mumbai", "Health"],
+      "description": "Mumbai sizzles under an intense heatwave with record-breaking temperatures and water shortage alerts.",
+      "author": "Rohan Shah"
+    },
+    {
+      "id": "5",
+      "headline": "CBSE Results 2025 to be Declared on May 10",
+      "title": "Over 30 Lakh Students Await Class 10 & 12 Results",
+      "content": "The Central Board of Secondary Education (CBSE) will announce the results of Class 10 and 12 board exams on May 10...",
+      "images": ["https://images.unsplash.com/photo-1709290749293-c6152a187b14?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"],
+      "date": "2025-04-09",
+      "categories": ["Education", "Students", "Government"],
+      "description": "CBSE announces May 10 as the result date for Class 10 and 12 exams. Over 30 lakh students appeared.",
+      "author": "Meera Patel"
+    },
+    {
+      "id": "6",
+      "headline": "India’s GDP Expected to Grow at 6.8% in FY 2025",
+      "title": "IMF Projects Robust Growth Amid Global Slowdown",
+      "content": "The International Monetary Fund (IMF) has projected India’s GDP growth at 6.8% for FY 2025...",
+      "images": ["https://plus.unsplash.com/premium_photo-1681487912304-274bac203320?q=80&w=1925&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"],
+      "date": "2025-04-09",
+      "categories": ["Economy", "Finance", "India"],
+      "description": "India expected to outperform global economies with a projected 6.8% GDP growth in 2025.",
+      "author": "Kunal Verma"
+    },
+    {
+      "id": "7",
+      "headline": "Delhi Metro Introduces Contactless Smartcards",
+      "title": "DMRC Rolls Out New RFID-enabled Metro Cards",
+      "content": "The Delhi Metro Rail Corporation (DMRC) has launched new contactless smartcards with RFID technology for faster entry...",
+      "images": ["https://images.pexels.com/photos/8554374/pexels-photo-8554374.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"],
+      "date": "2025-04-09",
+      "categories": ["Technology", "Transport", "Delhi"],
+      "description": "Delhi Metro unveils new RFID smartcards for safer, quicker, and contactless commuting.",
+      "author": "Sakshi Nair"
+    },
+    {
+      "id": "8",
+      "headline": "India to Host G20 Digital Economy Ministers’ Meet",
+      "title": "Global Leaders to Discuss AI, Data Privacy, and Cybersecurity",
+      "content": "India will host the G20 Digital Economy Ministers’ meeting in Hyderabad next month...",
+      "images": ["https://media.istockphoto.com/id/1977216183/photo/g20-summit-press-conference-or-parliament-speech-concept-with-country-flags.jpg?s=2048x2048&w=is&k=20&c=8xzSyAtJiQoJ1zazlHCoLrAg1XS9uZr8gfZKeUpe9sQ="],
+      "date": "2025-04-09",
+      "categories": ["Politics", "International", "Technology"],
+      "description": "India to host key G20 Digital Economy summit focusing on AI, cybersecurity, and tech regulation.",
+      "author": "Devika Joshi"
+    },
+    {
+      "id": "9",
+      "headline": "India Wins Gold at Asian Wrestling Championship",
+      "title": "Ravi Dahiya Secures Victory in 57kg Freestyle",
+      "content": "Indian wrestler Ravi Dahiya clinched gold in the 57kg freestyle category at the Asian Wrestling Championship...",
+      "images": ["https://images.pexels.com/photos/5424583/pexels-photo-5424583.jpeg?auto=compress&cs=tinysrgb&w=600"],
+      "date": "2025-04-09",
+      "categories": ["Sports", "Wrestling", "India"],
+      "description": "Ravi Dahiya bags gold for India in the 57kg freestyle wrestling category.",
+      "author": "Pranav Bhatt"
+    },
+    {
+      "id": "10",
+      "headline": "New AI Regulation Bill Tabled in Parliament",
+      "title": "India Drafts First Law to Regulate Artificial Intelligence Use",
+      "content": "The Government of India introduced the first Artificial Intelligence Regulation Bill in Parliament...",
+      "images": ["https://img.freepik.com/free-photo/futuristic-robot-interacting-with-money_23-2151612628.jpg?ga=GA1.1.602414944.1744195312&semt=ais_hybrid&w=740"],
+      "date": "2025-04-09",
+      "categories": ["AI", "Law", "Technology"],
+      "description": "India proposes legislation for AI regulation, focusing on ethical use and accountability.",
+      "author": "Tanvi Kapoor"
+    },
+    {
+      "id": "11",
+      "headline": "Ayodhya Airport to Start Commercial Flights in May",
+      "title": "Shri Ram International Airport Set to Open",
+      "content": "Ayodhya's newly built Shri Ram International Airport is expected to begin commercial operations from next month...",
+      "images": ["https://img.freepik.com/free-photo/travel-bags-airport_23-2151938724.jpg?ga=GA1.1.602414944.1744195312&semt=ais_hybrid&w=740"],
+      "date": "2025-04-09",
+      "categories": ["Infrastructure", "Travel", "UP"],
+      "description": "Ayodhya Airport ready for launch with commercial flight operations starting this May.",
+      "author": "Rahul Yadav"
+    },
+    {
+      "id": "12",
+      "headline": "Supreme Court Stays Ban on Online Gaming in Tamil Nadu",
+      "title": "TN Law on Online Games Faces Legal Scrutiny",
+      "content": "The Supreme Court of India has stayed the recent Tamil Nadu legislation banning online games for money...",
+      "images": ["https://img.freepik.com/free-photo/front-view-man-playing-video-game_23-2149546688.jpg?ga=GA1.1.602414944.1744195312&semt=ais_hybrid&w=740"],
+      "date": "2025-04-09",
+      "categories": ["Law", "Gaming", "Tamil Nadu"],
+      "description": "SC halts enforcement of Tamil Nadu's online gaming ban pending further review.",
+      "author": "Sharvani Rao"
+    },
+    {
+      "id": "13",
+      "headline": "TCS Announces 50,000 New Jobs for FY26",
+      "title": "Hiring Drive Focused on Cloud, AI, and Cybersecurity",
+      "content": "Tata Consultancy Services (TCS) has announced plans to hire 50,000 professionals in FY26...",
+      "images": ["https://img.freepik.com/free-vector/business-concept-with-businessman-using-rocket_23-2147786908.jpg?t=st=1744196376~exp=1744199976~hmac=7b6fa9360bbb39860be0f454f14a08e3cea29a66bd9b923846492ec13282a978&w=826"],
+      "date": "2025-04-09",
+      "categories": ["Jobs", "IT", "Business"],
+      "description": "TCS to recruit 50,000 tech professionals with focus on AI, cloud, and security.",
+      "author": "Akhil Sharma"
+    },
+    {
+      "id": "14",
+      "headline": "Nita Ambani Inaugurates Art Museum in Mumbai",
+      "title": "World-Class Cultural Hub Opens in Bandra",
+      "content": "Philanthropist Nita Ambani has inaugurated the NMACC Art Museum, a first-of-its-kind contemporary arts and culture center...",
+      "images": ["https://images.unsplash.com/photo-1674907084988-16d25a4c94d6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bml0YSUyMGFtYmFuaSUyMGluYXVndXJhdGVzJTIwYXJ0JTIwbXVzZXVtfGVufDB8fDB8fHww"],
+      "date": "2025-04-09",
+      "categories": ["Culture", "Events", "Mumbai"],
+      "description": "NMACC opens its doors as Mumbai’s newest art and culture destination.",
+      "author": "Mihir Desai"
+    },
+    {
+      "id": "15",
+      "headline": "India and Japan Sign Defence Pact",
+      "title": "Strategic Partnership Strengthened with New Agreement",
+      "content": "India and Japan have signed a new bilateral defence pact focusing on technology sharing and joint exercises...",
+      "images": ["https://images.pexels.com/photos/2450435/pexels-photo-2450435.jpeg?auto=compress&cs=tinysrgb&w=600"],
+      "date": "2025-04-09",
+      "categories": ["International", "Defence", "Politics"],
+      "description": "India-Japan defense ties deepen with new strategic agreement signed in New Delhi.",
+      "author": "Yuki Sharma"
+    },
+    {
+      "id": "16",
+      "headline": "Kerala Tops NITI Aayog’s Health Index 2025",
+      "title": "State Continues to Lead in Health Infrastructure",
+      "content": "Kerala has once again emerged as the top performer in the NITI Aayog Health Index...",
+      "images": ["https://images.unsplash.com/photo-1740479050129-7fef21254518?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bml0aSUyMGF5b2clMjBoZWFsdGh8ZW58MHx8MHx8fDA%3D"],
+      "date": "2025-04-09",
+      "categories": ["Health", "States", "Report"],
+      "description": "Kerala ranked highest in health sector performance according to NITI Aayog's latest index.",
+      "author": "Neha Krishnan"
+    },
+    {
+      "id": "17",
+      "headline": "Flipkart Launches Drone Delivery in Bengaluru",
+      "title": "E-commerce Giant Begins Pilot Program for Same-Day Delivery",
+      "content": "Flipkart has started testing drone delivery for express parcels in selected areas of Bengaluru...",
+      "images": ["https://cdn.pixabay.com/photo/2017/10/04/13/35/drone-2816244_1280.jpg"],
+      "date": "2025-04-09",
+      "categories": ["E-commerce", "Technology", "Logistics"],
+      "description": "Flipkart begins pilot drone delivery program to enhance same-day delivery services.",
+      "author": "Ankit Jain"
+    },
+    {
+      "id": "18",
+      "headline": "Water Crisis Deepens in Rajasthan Villages",
+      "title": "Severe Drought Forces Migration in Desert Regions",
+      "content": "Villages across Rajasthan are facing acute water shortages, prompting many to migrate in search of livelihood...",
+      "images": ["https://img.freepik.com/free-photo/view-fantasy-landscape-with-surreal-running-water-tap-world-water-day-awareness_23-2151182064.jpg?ga=GA1.1.602414944.1744195312&semt=ais_hybrid&w=740"],
+      "date": "2025-04-09",
+      "categories": ["Environment", "Rural", "Social"],
+      "description": "Rajasthan reels under a water crisis as prolonged drought hits rural communities.",
+      "author": "Isha Maheshwari"
+    },
+    {
+      "id": "19",
+      "headline": "Bengaluru Startup Raises $25M for Electric Bikes",
+      "title": "eBikeGo Secures Funding for Expansion",
+      "content": "Electric mobility startup eBikeGo has secured $25 million in Series B funding to scale production...",
+      "images": ["https://img.freepik.com/free-photo/cool-bicycle-outdoors_23-2150884268.jpg?ga=GA1.1.602414944.1744195312&semt=ais_hybrid&w=740"],
+      "date": "2025-04-09",
+      "categories": ["Startups", "Funding", "Tech"],
+      "description": "Bengaluru-based eBikeGo raises $25M to expand electric bike manufacturing.",
+      "author": "Ritika Prasad"
+    },
+    {
+      "id": "20",
+      "headline": "PM Modi Launches 'Skill India 2.0'",
+      "title": "New Skilling Drive Targets 2 Crore Youth by 2030",
+      "content": "Prime Minister Narendra Modi launched 'Skill India 2.0', a revamped national skilling program...",
+      "images": ["https://plus.unsplash.com/premium_photo-1721779214001-5c5cfa4ef038?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzN8fFNraWxsJTIwSW5kaWElMjAyLjB8ZW58MHx8MHx8fDA%3D"],
+      "date": "2025-04-09",
+      "categories": ["Government", "Education", "Youth"],
+      "description": "PM Modi introduces Skill India 2.0 to train 2 crore Indian youth in future-ready skills.",
+      "author": "Varun Malhotra"
+    }
+  ]
+  

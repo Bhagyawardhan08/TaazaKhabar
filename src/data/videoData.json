@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "videoUrl": "https://videos.pexels.com/video-files/5924977/5924977-sd_360_640_24fps.mp4",
+    "label": "Trump",
+    "category": "International",
+    "channelTitle": "America English",
+    "thumbnail": "https://images.pexels.com/photos/3653211/pexels-photo-3653211.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "2",
+    "videoUrl": "https://videos.pexels.com/video-files/18187411/18187411-sd_360_640_30fps.mp4",
+    "label": "Climate Change",
+    "category": "Environment",
+    "channelTitle": "Eco News",
+    "thumbnail": "https://images.pexels.com/photos/31468826/pexels-photo-31468826/free-photo-of-snow-covered-mountain-peak-in-winter-landscape.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "3",
+    "videoUrl": "https://videos.pexels.com/video-files/7170787/7170787-sd_506_960_25fps.mp4",
+    "label": "SpaceX Launch",
+    "category": "Science",
+    "channelTitle": "Tech Insider",
+    "thumbnail": "https://images.pexels.com/photos/23775/rocket-launch-space-discovery.jpg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "4",
+    "videoUrl": "https://videos.pexels.com/video-files/8076873/8076873-sd_506_960_25fps.mp4",
+    "label": "Flood Crisis",
+    "category": "Weather",
+    "channelTitle": "Global Weather",
+    "thumbnail": "https://images.pexels.com/photos/4425592/pexels-photo-4425592.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "5",
+    "videoUrl": "https://videos.pexels.com/video-files/4115283/4115283-sd_506_960_25fps.mp4",
+    "label": "AI Advancements",
+    "category": "Technology",
+    "channelTitle": "AI Weekly",
+    "thumbnail": "https://images.pexels.com/photos/11035371/pexels-photo-11035371.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "6",
+    "videoUrl": "https://videos.pexels.com/video-files/5916971/5916971-sd_360_640_30fps.mp4",
+    "label": "Wildlife in Danger",
+    "category": "Nature",
+    "channelTitle": "WildWatch",
+    "thumbnail": "https://images.pexels.com/photos/247376/pexels-photo-247376.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "7",
+    "videoUrl": "https://videos.pexels.com/video-files/7579667/7579667-sd_506_960_25fps.mp4",
+    "label": "Stock Market Crash",
+    "category": "Business",
+    "channelTitle": "Finance Today",
+    "thumbnail": "https://images.pexels.com/photos/4386327/pexels-photo-4386327.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "8",
+    "videoUrl": "https://videos.pexels.com/video-files/31561068/13450755_360_640_30fps.mp4",
+    "label": "Elections 2025",
+    "category": "Politics",
+    "channelTitle": "World Politics",
+    "thumbnail": "https://images.pexels.com/photos/4669112/pexels-photo-4669112.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "9",
+    "videoUrl": "https://videos.pexels.com/video-files/4065944/4065944-sd_506_960_25fps.mp4",
+    "label": "New iPhone Review",
+    "category": "Gadgets",
+    "channelTitle": "Tech Reveal",
+    "thumbnail": "https://images.pexels.com/photos/5082561/pexels-photo-5082561.jpeg?auto=compress&cs=tinysrgb&w=600"
+  },
+  {
+    "id": "10",
+    "videoUrl": "https://videos.pexels.com/video-files/4438098/4438098-sd_360_610_25fps.mp4",
+    "label": "Olympics Preview",
+    "category": "Sports",
+    "channelTitle": "SportsCenter",
+    "thumbnail": "https://images.pexels.com/photos/1080884/pexels-photo-1080884.jpeg?auto=compress&cs=tinysrgb&w=600"
+  }
+]

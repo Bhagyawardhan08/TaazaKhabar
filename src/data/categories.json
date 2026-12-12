@@ -1,0 +1,26 @@
+[
+    {
+      "id": "top-news",
+      "icon": "fire",
+      "iconColor": "#FF5722",
+      "name": "Top News"
+    },
+    {
+      "id": "udaipur",
+      "icon": "map-marker",
+      "iconColor": "#FF5722",
+      "name": "Udaipur"
+    },
+    {
+      "id": "national",
+      "icon": "flag",
+      "iconColor": "#FF5722",
+      "name": "National"
+    },
+    {
+      "id": "world",
+      "icon": "globe",
+      "iconColor": "#4285F4",
+      "name": "World"
+    }
+  ]
