@@ -8,7 +8,7 @@ import SignUpScreen from '../../screens/Auth/OTPVerification';
 
 import ProfileScreen from '../../screens/Profile/ProfileScreen';
 
-import FullPost from '../../screens/Home/components/FullPost';
+
 import {useAuth} from '../../context/AuthContext';
 import {View, ActivityIndicator} from 'react-native';
 
@@ -31,7 +31,6 @@ export const HomeStack = () => {
 
       <Stack.Screen name="Discover" component={DiscoverScreen} />
 
-      <Stack.Screen name="FullPost" component={FullPost} />
     </Stack.Navigator>
   );
 };

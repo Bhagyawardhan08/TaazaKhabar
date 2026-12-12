@@ -9,6 +9,8 @@ import {
   SafeAreaView,
   Linking,
   Alert,
+  Platform,
+  ToastAndroid,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useTheme } from '../../../context/ThemeContext';
@@ -28,6 +30,8 @@ import {
   RADIUS,
 } from '../../../utils/layout';
 import { hp, wp, ms } from '../../../utils/responsive';
+
+const FALLBACK_LOGO = require('../../../assets/images/Taaza_khabar.png');
 
 type RootStackParamList = {
   ArticleDetail: {
@@ -54,6 +58,11 @@ interface Article {
   sourceUrl?: string;
   date: string;
 }
+
+const isValidImageUrl = (uri?: string): boolean =>
+  typeof uri === 'string' &&
+  uri.trim().length > 0 &&
+  !uri.includes('via.placeholder.com');
 
 const cleanArticleText = (rawText?: string): string => {
   if (!rawText) return 'No description available.';
@@ -100,16 +109,15 @@ const transformNewsItemToArticle = (newsItem: any): Article => {
     newsItem.short_description ||
     '';
 
+  const rawImage = newsItem.image || newsItem.ImageSrc || '';
+
   return {
     id: newsItem.id || 0,
     title: cleanArticleText(
       newsItem.title || newsItem.headline || 'No title available'
     ),
     category: newsItem.category || 'NEWS',
-    image:
-      newsItem.image ||
-      newsItem.ImageSrc ||
-      'https://via.placeholder.com/600x400?text=News',
+    image: isValidImageUrl(rawImage) ? rawImage : '',
     description: cleanArticleText(rawBody),
     source: sourceName,
     sourceUrl,
@@ -135,8 +143,22 @@ const ArticleDetail: React.FC = () => {
   const [loading, setLoading] = useState(!articleData);
   const [error, setError] = useState<string | null>(null);
   const [isBookmarkedArticle, setIsBookmarkedArticle] = useState(false);
+  const [bannerImgError, setBannerImgError] = useState(false);
+  const [failedRelatedImgs, setFailedRelatedImgs] = useState<
+    Record<string, boolean>
+  >({});
+
+  const showFeedback = (msg: string) => {
+    if (Platform.OS === 'android') {
+      ToastAndroid.show(msg, ToastAndroid.SHORT);
+    } else {
+      Alert.alert('', msg);
+    }
+  };
 
   const loadArticle = useCallback(async () => {
+    setBannerImgError(false);
+
     if (articleData) {
       const transformed = transformNewsItemToArticle(articleData);
       setArticle(transformed);
@@ -187,6 +209,7 @@ const ArticleDetail: React.FC = () => {
     if (isBookmarkedArticle) {
       await removeBookmark(targetId);
       setIsBookmarkedArticle(false);
+      showFeedback('Removed from saved');
     } else {
       await addBookmark({
         id: String(targetId),
@@ -202,6 +225,7 @@ const ArticleDetail: React.FC = () => {
         url: article?.sourceUrl || articleUrl || '',
       });
       setIsBookmarkedArticle(true);
+      showFeedback('Article saved');
     }
   };
 
@@ -303,6 +327,8 @@ const ArticleDetail: React.FC = () => {
     );
   }
 
+  const hasValidBanner = isValidImageUrl(article.image) && !bannerImgError;
+
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background }]}
@@ -311,9 +337,10 @@ const ArticleDetail: React.FC = () => {
 
       <ScrollView showsVerticalScrollIndicator={false}>
         <Image
-          source={{ uri: article.image }}
+          source={hasValidBanner ? { uri: article.image } : FALLBACK_LOGO}
           style={styles.image}
-          resizeMode="cover"
+          resizeMode={hasValidBanner ? 'cover' : 'contain'}
+          onError={() => setBannerImgError(true)}
         />
 
         <View style={styles.contentContainer}>
@@ -359,44 +386,56 @@ const ArticleDetail: React.FC = () => {
               </Text>
             </View>
 
-            {relatedArticles.map((item, idx) => (
-              <TouchableOpacity
-                key={`${item.id}-${idx}`}
-                style={[
-                  styles.relatedCard,
-                  { borderBottomColor: colors.border },
-                ]}
-                activeOpacity={0.85}
-                onPress={() =>
-                  navigation.push('ArticleDetail', {
-                    articleId: item.id,
-                    articleUrl: item.url,
-                    articleData: item,
-                  })
-                }
-              >
-                <View style={styles.relatedTextBox}>
-                  <Text
-                    style={[styles.relatedSource, { color: colors.primary }]}
-                  >
-                    {(item.category || item.source || 'NEWS').toUpperCase()}
-                  </Text>
-                  <Text
-                    style={[styles.relatedTitle, { color: colors.text }]}
-                    numberOfLines={2}
-                  >
-                    {item.title || item.headline}
-                  </Text>
-                </View>
-                <Image
-                  source={{
-                    uri: item.image || 'https://via.placeholder.com/120x80',
-                  }}
-                  style={styles.relatedThumb}
-                  resizeMode="cover"
-                />
-              </TouchableOpacity>
-            ))}
+            {relatedArticles.map((item, idx) => {
+              const relKey = `${item.id}-${idx}`;
+              const hasValidRelImg =
+                isValidImageUrl(item.image) && !failedRelatedImgs[relKey];
+
+              return (
+                <TouchableOpacity
+                  key={relKey}
+                  style={[
+                    styles.relatedCard,
+                    { borderBottomColor: colors.border },
+                  ]}
+                  activeOpacity={0.85}
+                  onPress={() =>
+                    navigation.push('ArticleDetail', {
+                      articleId: item.id,
+                      articleUrl: item.url,
+                      articleData: item,
+                    })
+                  }
+                >
+                  <View style={styles.relatedTextBox}>
+                    <Text
+                      style={[styles.relatedSource, { color: colors.primary }]}
+                    >
+                      {(item.category || item.source || 'NEWS').toUpperCase()}
+                    </Text>
+                    <Text
+                      style={[styles.relatedTitle, { color: colors.text }]}
+                      numberOfLines={2}
+                    >
+                      {item.title || item.headline}
+                    </Text>
+                  </View>
+                  <Image
+                    source={
+                      hasValidRelImg ? { uri: item.image } : FALLBACK_LOGO
+                    }
+                    style={styles.relatedThumb}
+                    resizeMode={hasValidRelImg ? 'cover' : 'contain'}
+                    onError={() =>
+                      setFailedRelatedImgs(prev => ({
+                        ...prev,
+                        [relKey]: true,
+                      }))
+                    }
+                  />
+                </TouchableOpacity>
+              );
+            })}
           </View>
         )}
       </ScrollView>
@@ -464,7 +503,7 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: CARD_HEIGHT.articleBanner,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#121318',
   },
   contentContainer: {
     paddingHorizontal: SPACING.screenPadding,
@@ -555,7 +594,7 @@ const styles = StyleSheet.create({
     width: wp(96),
     height: hp(64),
     borderRadius: RADIUS.sm,
-    backgroundColor: '#1f1f1f',
+    backgroundColor: '#121318',
   },
 });
 

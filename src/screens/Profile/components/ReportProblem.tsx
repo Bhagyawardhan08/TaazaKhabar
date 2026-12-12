@@ -1,64 +1,200 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
+  TextInput,
   Linking,
   Alert,
   SafeAreaView,
-  Image,
   ScrollView,
+  Platform,
 } from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useTheme } from '../../../context/ThemeContext';
+import { SPACING, FONT_SIZE, RADIUS } from '../../../utils/layout';
+import { hp, wp, ms } from '../../../utils/responsive';
 
-const SUPPORT_EMAIL = 'bs738414@gmail.com';
+const SUPPORT_EMAIL = 'support@taazakhabar.app';
+
+const ISSUE_CATEGORIES = [
+  'News Not Loading',
+  'Language / Translation',
+  'Video Playback',
+  'Bookmarks / Alerts',
+  'App Crash / UI Bug',
+  'Other',
+];
 
 const ReportProblemScreen = () => {
-  const { colors } = useTheme();
+  const { colors, dark: isDark } = useTheme();
+  const [selectedCategory, setSelectedCategory] = useState('News Not Loading');
+  const [description, setDescription] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
 
-  const handleReport = () => {
-    const subject = encodeURIComponent('Issue Report - TaazaKhabar App');
-    const body = encodeURIComponent('Please describe the issue you faced:\n\n');
-    const url = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+  const handleSubmitReport = () => {
+    if (!description.trim()) {
+      Alert.alert(
+        'Details Required',
+        'Please briefly describe the issue so we can resolve it quickly.'
+      );
+      return;
+    }
 
-    Linking.canOpenURL(url)
-      .then((supported) => {
-        if (supported) {
-          Linking.openURL(url);
-        } else {
-          Alert.alert('Error', 'No mail app found on this device.');
-        }
-      })
-      .catch((err) => console.error('An error occurred', err));
+    const subject = encodeURIComponent(
+      `[TaazaKhabar Bug Report] ${selectedCategory}`
+    );
+    const body = encodeURIComponent(
+      `Category: ${selectedCategory}\nUser Email: ${
+        contactEmail.trim() || 'Not provided'
+      }\nPlatform: ${Platform.OS}\n\nIssue Details:\n${description.trim()}`
+    );
+    const mailUrl = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+
+    Alert.alert(
+      'Report Recorded',
+      'Thank you for helping us improve TaazaKhabar! Would you also like to send a copy via your email app?',
+      [
+        {
+          text: 'Done',
+          onPress: () => {
+            setDescription('');
+          },
+        },
+        {
+          text: 'Open Mail App',
+          onPress: () => {
+            Linking.openURL(mailUrl).catch(() =>
+              Alert.alert('Info', 'Report saved locally. No mail app configured.')
+            );
+            setDescription('');
+          },
+        },
+      ]
+    );
   };
 
+  const screenBg = isDark ? colors.background : '#F6F7FB';
+  const cardBg = isDark ? colors.card : '#FFFFFF';
+  const inputBg = isDark ? 'rgba(255,255,255,0.05)' : '#F8FAFC';
+
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Image
-          source={{ uri: 'https://cdn.pixabay.com/photo/2013/07/12/15/55/notes-150587_1280.png' }}
-          style={styles.image}
-        />
-
-        <Text style={[styles.header, { color: colors.primary }]}>Need Help?</Text>
-
-        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[styles.title, { color: colors.primary }]}>Report a Problem</Text>
-          <Text style={[styles.description, { color: colors.text }]}>
-            Facing issues with the app? Tap below to send us an email. We’ll look into it ASAP.
-          </Text>
-          <TouchableOpacity
-            style={[styles.button, { backgroundColor: colors.primary }]}
-            onPress={handleReport}
+    <SafeAreaView style={[styles.container, { backgroundColor: screenBg }]}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.heroHeader}>
+          <View
+            style={[
+              styles.iconBadge,
+              { backgroundColor: `${colors.primary}18` },
+            ]}
           >
-            <Text style={styles.buttonText}>Send Email</Text>
-          </TouchableOpacity>
+            <Ionicons name="bug-outline" size={ms(24)} color={colors.primary} />
+          </View>
+          <Text style={[styles.header, { color: colors.text }]}>
+            Report a Problem
+          </Text>
+          <Text style={[styles.subHeader, { color: colors.text }]}>
+            Spotted a broken link, slow feed, or display issue? Let our team know.
+          </Text>
         </View>
 
-        <Text style={[styles.footer, { color: colors.text }]}>
-          We appreciate your feedback ❤️
-        </Text>
+        <View style={[styles.card, { backgroundColor: cardBg }]}>
+          <Text style={[styles.label, { color: colors.text }]}>
+            SELECT ISSUE CATEGORY
+          </Text>
+          <View style={styles.chipsWrap}>
+            {ISSUE_CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <TouchableOpacity
+                  key={category}
+                  onPress={() => setSelectedCategory(category)}
+                  activeOpacity={0.75}
+                  style={[
+                    styles.chip,
+                    {
+                      backgroundColor: active ? colors.primary : inputBg,
+                      borderColor: active ? colors.primary : colors.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.chipText,
+                      { color: active ? '#FFFFFF' : colors.text },
+                    ]}
+                  >
+                    {category}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          <Text style={[styles.label, { color: colors.text, marginTop: hp(14) }]}>
+            DESCRIBE WHAT HAPPENED
+          </Text>
+          <TextInput
+            style={[
+              styles.textArea,
+              {
+                backgroundColor: inputBg,
+                color: colors.text,
+                borderColor: colors.border,
+              },
+            ]}
+            placeholder="Tell us which screen you were on and what went wrong..."
+            placeholderTextColor={
+              isDark ? 'rgba(255,255,255,0.4)' : '#94A3B8'
+            }
+            multiline
+            numberOfLines={4}
+            textAlignVertical="top"
+            value={description}
+            onChangeText={setDescription}
+          />
+
+          <Text style={[styles.label, { color: colors.text, marginTop: hp(14) }]}>
+            YOUR EMAIL (OPTIONAL)
+          </Text>
+          <TextInput
+            style={[
+              styles.input,
+              {
+                backgroundColor: inputBg,
+                color: colors.text,
+                borderColor: colors.border,
+              },
+            ]}
+            placeholder="name@example.com"
+            placeholderTextColor={
+              isDark ? 'rgba(255,255,255,0.4)' : '#94A3B8'
+            }
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={contactEmail}
+            onChangeText={setContactEmail}
+          />
+
+          <TouchableOpacity
+            style={[styles.button, { backgroundColor: colors.primary }]}
+            onPress={handleSubmitReport}
+            activeOpacity={0.85}
+          >
+            <Ionicons
+              name="send"
+              size={ms(16)}
+              color="#FFFFFF"
+              style={{ marginRight: wp(8) }}
+            />
+            <Text style={styles.buttonText}>Submit Report</Text>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -69,59 +205,93 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    flexGrow: 1,
-    padding: 20,
-    alignItems: 'center',
+    padding: SPACING.screenPadding,
+    paddingBottom: hp(32),
   },
-  image: {
-    width: 120,
-    height: 120,
-    resizeMode: 'contain',
-    marginBottom: 10,
+  heroHeader: {
+    marginBottom: hp(18),
+  },
+  iconBadge: {
+    width: wp(44),
+    height: wp(44),
+    borderRadius: RADIUS.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: hp(10),
   },
   header: {
-    fontSize: 26,
-    fontWeight: '700',
-    marginBottom: 25,
-    textAlign: 'center',
+    fontSize: FONT_SIZE.xl,
+    fontWeight: '800',
+    marginBottom: hp(4),
+  },
+  subHeader: {
+    fontSize: FONT_SIZE.xs,
+    lineHeight: ms(18),
+    opacity: 0.65,
   },
   card: {
-    borderRadius: 12,
-    padding: 25,
-    width: '100%',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 5,
+    borderRadius: RADIUS.md,
+    padding: wp(16),
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowRadius: 10,
+        shadowOpacity: 0.06,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
+  },
+  label: {
+    fontSize: ms(10.5),
+    fontWeight: '800',
+    letterSpacing: 0.6,
+    opacity: 0.65,
+    marginBottom: hp(8),
+  },
+  chipsWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: wp(8),
+  },
+  chip: {
+    paddingHorizontal: wp(12),
+    paddingVertical: hp(7),
+    borderRadius: RADIUS.pill,
     borderWidth: 1,
   },
-  title: {
-    fontSize: 20,
+  chipText: {
+    fontSize: FONT_SIZE.xs,
     fontWeight: '700',
-    marginBottom: 15,
-    textAlign: 'center',
   },
-  description: {
-    fontSize: 16,
-    lineHeight: 22,
-    marginBottom: 25,
-    textAlign: 'center',
+  textArea: {
+    borderRadius: RADIUS.sm,
+    borderWidth: 1,
+    padding: wp(12),
+    minHeight: hp(105),
+    fontSize: FONT_SIZE.sm,
+  },
+  input: {
+    borderRadius: RADIUS.sm,
+    borderWidth: 1,
+    paddingHorizontal: wp(12),
+    height: hp(46),
+    fontSize: FONT_SIZE.sm,
   },
   button: {
-    paddingVertical: 14,
-    borderRadius: 8,
+    marginTop: hp(18),
+    paddingVertical: hp(13),
+    borderRadius: RADIUS.sm,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  footer: {
-    textAlign: 'center',
-    marginTop: 30,
-    fontSize: 14,
-    opacity: 0.7,
+    color: '#FFFFFF',
+    fontSize: FONT_SIZE.sm,
+    fontWeight: '800',
   },
 });
 

@@ -1,14 +1,22 @@
-import React, {useEffect} from 'react';
-import {View, Text, StyleSheet, Image, TouchableOpacity} from 'react-native';
+import React, { useEffect, useState, useCallback } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  Platform,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import {useTheme} from '../../context/ThemeContext';
-import {useNavigation} from '@react-navigation/native';
-import {StackNavigationProp} from '@react-navigation/stack';
-import {RootStackParamList} from '../../navigation/types';
-import {getNewsLanguage, setNewsLanguage} from '../../services/apiService';
-import {useDispatch, useSelector} from 'react-redux';
+import { useTheme } from '../../context/ThemeContext';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../../navigation/types';
+import { getNewsLanguage, setNewsLanguage } from '../../services/apiService';
+import { getUnreadNotificationCount } from '../../utils/storage';
+import { useDispatch, useSelector } from 'react-redux';
 import { setLanguage } from '../../store/languageSlice';
 
 interface AppHeaderProps {
@@ -16,6 +24,8 @@ interface AppHeaderProps {
   onNotificationPress?: () => void;
   onLanguageChange?: (lang: 'en' | 'hi') => void;
 }
+
+const MASTHEAD_FONT = Platform.OS === 'ios' ? 'Georgia' : 'serif';
 
 const AppHeader: React.FC<AppHeaderProps> = ({
   notificationCount = 0,
@@ -30,13 +40,29 @@ const AppHeader: React.FC<AppHeaderProps> = ({
     (state: any) => state.language?.language || 'en',
   ) as 'en' | 'hi';
 
+  const [liveUnreadCount, setLiveUnreadCount] =
+    useState<number>(notificationCount);
+
+  const syncUnreadBadge = useCallback(async () => {
+    const savedCount = await getUnreadNotificationCount();
+    setLiveUnreadCount(savedCount);
+  }, []);
+
   useEffect(() => {
     getNewsLanguage().then(savedLang => {
-      if (savedLang && savedLang !== currentLang) {
-        dispatch(setLanguage(savedLang));
-      }
+      dispatch(setLanguage(savedLang));
     });
-  }, []);
+  }, [dispatch]);
+
+  useEffect(() => {
+    syncUnreadBadge();
+  }, [notificationCount, syncUnreadBadge]);
+
+  useFocusEffect(
+    useCallback(() => {
+      syncUnreadBadge();
+    }, [syncUnreadBadge]),
+  );
 
   const handleToggleLanguage = async () => {
     const nextLang: 'en' | 'hi' = currentLang === 'en' ? 'hi' : 'en';
@@ -69,16 +95,20 @@ const AppHeader: React.FC<AppHeaderProps> = ({
           borderBottomColor: theme.colors.border,
         },
       ]}>
-      {/* Left Area: Square Logo Icon + Text Wordmark Image */}
+      {/* Left Area: Clean Edge Square Logo + Editorial Masthead Typography */}
       <View style={styles.brandContainer}>
-        <Image
-          source={require('../../assets/images/Taaza_khabar.png')}
-          style={styles.logo}
-        />
-        <Image
-          source={require('../../assets/images/Taaza_khabar_text.png')}
-          style={styles.wordmark}
-        />
+        <View style={styles.logoFrame}>
+          <Image
+            source={require('../../assets/images/Taaza_khabar.png')}
+            style={styles.logo}
+          />
+        </View>
+        <View style={styles.mastheadRow}>
+          <Text style={[styles.mastheadPrimary, { color: theme.colors.text }]}>
+            Taaza
+          </Text>
+          <Text style={styles.mastheadAccent}>Khabar</Text>
+        </View>
       </View>
 
       {/* Right Area: Translate Toggle + Notifications + Discover */}
@@ -94,7 +124,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
           ]}
           activeOpacity={0.7}>
           <MaterialIcons name="translate" size={15} color={theme.colors.text} />
-          <Text style={[styles.translateLabel, {color: theme.colors.text}]}>
+          <Text style={[styles.translateLabel, { color: theme.colors.text }]}>
             {currentLang === 'en' ? 'हिं' : 'EN'}
           </Text>
         </TouchableOpacity>
@@ -104,14 +134,14 @@ const AppHeader: React.FC<AppHeaderProps> = ({
           style={styles.notificationBadge}
           activeOpacity={0.7}>
           <Icon name="bell-o" size={20} color={theme.colors.text} />
-          {notificationCount > 0 && (
+          {liveUnreadCount > 0 && (
             <View
               style={[
                 styles.badge,
-                {backgroundColor: theme.colors.notification},
+                { backgroundColor: theme.colors.notification },
               ]}>
               <Text style={styles.badgeText}>
-                {notificationCount > 9 ? '9+' : notificationCount}
+                {liveUnreadCount > 9 ? '9+' : liveUnreadCount}
               </Text>
             </View>
           )}
@@ -131,7 +161,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingVertical: 11,
     elevation: 2.5,
     zIndex: 999,
     borderBottomWidth: 0.5,
@@ -139,18 +169,35 @@ const styles = StyleSheet.create({
   brandContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
+  },
+  logoFrame: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   logo: {
-    width: 34,
-    height: 34,
-    borderRadius: 8,
+    width: '100%',
+    height: '100%',
     resizeMode: 'cover',
   },
-  wordmark: {
-    width: 130,
-    height: 60,
-    resizeMode: 'cover',
+  mastheadRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+  },
+  mastheadPrimary: {
+    fontFamily: MASTHEAD_FONT,
+    fontSize: 21,
+    fontWeight: '800',
+    letterSpacing: -0.4,
+  },
+  mastheadAccent: {
+    fontFamily: MASTHEAD_FONT,
+    fontSize: 21,
+    fontWeight: '800',
+    color: '#DC2626',
+    letterSpacing: -0.4,
   },
   headerRight: {
     flexDirection: 'row',

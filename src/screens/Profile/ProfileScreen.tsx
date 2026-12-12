@@ -15,6 +15,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
 import { setTheme } from '../../store/ThemeSlice';
+import { setLanguage } from '../../store/languageSlice';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../utils/i18n';
 import LanguageModal from './components/LanguageModal';
@@ -125,6 +126,9 @@ const ProfileScreen: React.FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const isDarkMode = useSelector((state: RootState) => state.theme.isDarkMode);
+  const activeLanguage = useSelector(
+    (state: any) => state.language?.language || i18n.language || 'en'
+  );
 
   const [showLanguageModal, setShowLanguageModal] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
@@ -144,10 +148,11 @@ const ProfileScreen: React.FC = () => {
             apiService.getNewsHeadlines('trending'),
             getReadNotificationIds(),
           ]);
-          const readSet = new Set(readIds);
+          const readSet = new Set(readIds.map(String));
           const rawList = response?.headlines || response?.articles || [];
           const liveUnread = rawList.filter(
-            (item: any, idx: number) => !readSet.has(String(item.id || idx + 1))
+            (item: any, idx: number) =>
+              !readSet.has(String(item.id || `notif-${idx + 1}`))
           ).length;
           await setUnreadNotificationCount(liveUnread);
           if (active) setUnreadAlerts(liveUnread);
@@ -187,14 +192,14 @@ const ProfileScreen: React.FC = () => {
   ];
 
   const getCurrentLanguageName = () => {
-    const currentLang = languages.find(lang => lang.code === i18n.language);
+    const currentLang = languages.find(lang => lang.code === activeLanguage);
     return currentLang ? currentLang.name : 'English';
   };
 
   const changeLanguage = async (code: string) => {
-    const selectedLang = code === 'hi' ? 'hi' : 'en';
+    const selectedLang: 'en' | 'hi' = code === 'hi' ? 'hi' : 'en';
     await setNewsLanguage(selectedLang);
-    i18n.changeLanguage(selectedLang);
+    dispatch(setLanguage(selectedLang));
     setShowLanguageModal(false);
   };
 
@@ -290,7 +295,7 @@ const ProfileScreen: React.FC = () => {
           ) : null}
         </View>
 
-        {/* Bento Quick Cards */}
+        {/* Centered Bento Quick Cards */}
         <View style={styles.bentoRow}>
           <TouchableOpacity
             style={[
@@ -309,7 +314,7 @@ const ProfileScreen: React.FC = () => {
                 { backgroundColor: `${colors.primary}1C` },
               ]}
             >
-              <Ionicons name="bookmarks" size={ms(19)} color={colors.primary} />
+              <Ionicons name="bookmarks" size={ms(20)} color={colors.primary} />
             </View>
             <Text style={[styles.bentoNumber, { color: colors.text }]}>
               {savedCount}
@@ -336,7 +341,7 @@ const ProfileScreen: React.FC = () => {
                 { backgroundColor: 'rgba(245, 158, 11, 0.18)' },
               ]}
             >
-              <Ionicons name="notifications" size={ms(19)} color="#F59E0B" />
+              <Ionicons name="notifications" size={ms(20)} color="#F59E0B" />
             </View>
             <Text style={[styles.bentoNumber, { color: colors.text }]}>
               {unreadAlerts > 9 ? '9+' : unreadAlerts}
@@ -383,25 +388,14 @@ const ProfileScreen: React.FC = () => {
           textColor={colors.text}
         />
 
-        <FloatingRow
-          icon="notifications-circle"
-          accentColor="#F59E0B"
-          label={t('notificationSettings') || 'Alert Preferences'}
-          subtitle="Manage breaking news alerts"
-          onPress={() => navigation.navigate('NotificationSettings')}
-          isDark={isDark}
-          cardBg={surfaceBg}
-          textColor={colors.text}
-        />
-
-        {/* Section 2: Support & Legal */}
+        {/* Section 2: Support */}
         <Text
           style={[
             styles.sectionTag,
             { color: colors.text, marginTop: hp(16) },
           ]}
         >
-          Support & Legal
+          Support
         </Text>
 
         <FloatingRow
@@ -437,22 +431,6 @@ const ProfileScreen: React.FC = () => {
           textColor={colors.text}
         />
 
-        <FloatingRow
-          icon="shield-checkmark"
-          accentColor="#64748B"
-          label={t('privacyPolicy') || 'Privacy Policy'}
-          subtitle="How your data is protected"
-          onPress={() =>
-            Alert.alert(
-              'Privacy Policy',
-              'Your preferences and bookmarks are securely stored on your device.'
-            )
-          }
-          isDark={isDark}
-          cardBg={surfaceBg}
-          textColor={colors.text}
-        />
-
         {isLoggedIn && (
           <FloatingRow
             icon="log-out"
@@ -466,7 +444,6 @@ const ProfileScreen: React.FC = () => {
           />
         )}
 
-        {/* Clean Version Note */}
         <Text style={[styles.versionFooter, { color: colors.text }]}>
           TaazaKhabar • Fast & Reliable News • v1.0.0
         </Text>
@@ -477,7 +454,7 @@ const ProfileScreen: React.FC = () => {
         onClose={() => setShowLanguageModal(false)}
         languages={languages}
         onSelectLanguage={changeLanguage}
-        currentLanguage={i18n.language}
+        currentLanguage={activeLanguage}
       />
     </SafeAreaView>
   );
@@ -604,32 +581,38 @@ const styles = StyleSheet.create({
   },
   bentoRow: {
     flexDirection: 'row',
+    justifyContent: 'center',
     gap: wp(12),
     marginBottom: hp(20),
   },
   bentoCard: {
     flex: 1,
     borderRadius: RADIUS.md,
-    padding: wp(14),
+    paddingVertical: hp(16),
+    paddingHorizontal: wp(14),
+    alignItems: 'center',
+    justifyContent: 'center',
     ...cardShadow,
   },
   bentoIconWrap: {
-    width: wp(36),
-    height: wp(36),
-    borderRadius: RADIUS.sm,
+    width: wp(40),
+    height: wp(40),
+    borderRadius: RADIUS.pill,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: hp(10),
+    marginBottom: hp(8),
   },
   bentoNumber: {
     fontSize: FONT_SIZE.xl,
     fontWeight: '800',
+    textAlign: 'center',
     marginBottom: hp(2),
   },
   bentoLabel: {
     fontSize: FONT_SIZE.xs,
-    opacity: 0.6,
+    opacity: 0.65,
     fontWeight: '600',
+    textAlign: 'center',
   },
   sectionTag: {
     fontSize: FONT_SIZE.sm,

@@ -7,7 +7,7 @@ interface LanguageState {
 
 const languageSlice = createSlice({
   name: 'language',
-  initialState: { language: i18n.language } as LanguageState,
+  initialState: { language: i18n.language || 'en' } as LanguageState,
   reducers: {
     setLanguage: (state: LanguageState, action: PayloadAction<string>) => {
       state.language = action.payload;

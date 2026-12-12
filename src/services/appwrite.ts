@@ -1,8 +1,9 @@
 import { Client, Account, ID } from 'react-native-appwrite';
-
-export const APPWRITE_ENDPOINT = 'https://sgp.cloud.appwrite.io/v1';
-export const APPWRITE_PROJECT_ID = '6b1aa79b0034a6205927';
-export const APPWRITE_PLATFORM = 'com.newsnoxapp';
+import {
+  APPWRITE_ENDPOINT,
+  APPWRITE_PROJECT_ID,
+  APPWRITE_PLATFORM,
+} from '@env';
 
 const client = new Client()
   .setEndpoint(APPWRITE_ENDPOINT)

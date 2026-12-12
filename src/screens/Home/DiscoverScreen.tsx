@@ -12,8 +12,10 @@ import {
   RefreshControl,
   Linking,
   Platform,
+  ToastAndroid,
+  Alert,
 } from 'react-native';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useTheme } from '../../context/ThemeContext';
@@ -69,6 +71,14 @@ const DiscoverScreen = () => {
 
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
   const { t } = useTranslation();
+
+  const showFeedback = (message: string) => {
+    if (Platform.OS === 'android') {
+      ToastAndroid.show(message, ToastAndroid.SHORT);
+    } else {
+      Alert.alert('', message);
+    }
+  };
 
   const mapToDiscoverArticle = (item: any, index: number): Article => ({
     id: String(item?.id || `discover-${index + 1}`),
@@ -157,11 +167,12 @@ const DiscoverScreen = () => {
     setActiveCategory(categories[index]);
   };
 
-const toggleBookmark = async (articleId: string) => {
+  const toggleBookmark = async (articleId: string) => {
     try {
-      const isCurrentlyBookmarked = bookmarkedArticles[articleId];
+      const isCurrentlyBookmarked = !!bookmarkedArticles[articleId];
       if (isCurrentlyBookmarked) {
         await removeBookmark(articleId);
+        showFeedback(t('Removed from saved') || 'Removed from saved');
       } else {
         const article = articles.find(a => a.id === articleId);
         if (article) {
@@ -178,6 +189,7 @@ const toggleBookmark = async (articleId: string) => {
             date: article.timeAgo,
             url: article.url,
           });
+          showFeedback(t('Article saved') || 'Article saved');
         }
       }
       setBookmarkedArticles(prev => ({
@@ -271,7 +283,7 @@ const toggleBookmark = async (articleId: string) => {
             <Text style={styles.shareText}>{t('Share') || 'Share'}</Text>
           </TouchableOpacity>
 
-      <TouchableOpacity
+          <TouchableOpacity
             style={styles.actionPill}
             activeOpacity={0.7}
             onPress={() => toggleBookmark(item.id)}
@@ -291,7 +303,7 @@ const toggleBookmark = async (articleId: string) => {
                 },
               ]}
             >
-              Save
+              {bookmarkedArticles[item.id] ? (t('Saved') || 'Saved') : (t('Save') || 'Save')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -301,7 +313,6 @@ const toggleBookmark = async (articleId: string) => {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: screenBg }]}>
-      {/* Top Search Header */}
       <View style={styles.headerBar}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}

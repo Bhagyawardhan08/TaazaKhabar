@@ -11,24 +11,7 @@ export type HomeStackParamList = {
   // ArticleDetailScreen: { articleId: number };
   DiscoverScreen: undefined;
   TagScreen: {selectedTag: string};
-  FullPost: {
-    post: {
-      id: number;
-      title: string;
-      content: string;
-      image: string;
-      date: string;
-      categories: string;
-      description: string;
-      source: string;
-      references: {
-        title: string;
-        url: string;
-        image: string;
-        contentSnippet: string;
-      }[];
-    };
-  };
+ 
 };
 
 export type VideoStackParamList = {

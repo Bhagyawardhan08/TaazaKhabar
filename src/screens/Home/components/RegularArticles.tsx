@@ -18,6 +18,8 @@ import { Article } from '../../../types/news';
 import { SPACING, FONT_SIZE, RADIUS } from '../../../utils/layout';
 import { hp, wp, ms } from '../../../utils/responsive';
 
+const FALLBACK_LOGO = require('../../../assets/images/Taaza_khabar.png');
+
 interface RegularArticlesProps {
   articles?: Article[];
   onArticlePress: (id: number | string, url?: string) => void;
@@ -32,6 +34,7 @@ const RegularArticles: React.FC<RegularArticlesProps> = ({
   const theme = useTheme();
   const [fetchedArticles, setFetchedArticles] = useState<Article[]>([]);
   const [bookmarkedArticles, setBookmarkedArticles] = useState<Record<string, boolean>>({});
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(!propArticles);
 
   useEffect(() => {
@@ -156,15 +159,19 @@ const RegularArticles: React.FC<RegularArticlesProps> = ({
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
       {activeArticles.map((item, index) => {
         const key = String(item.id);
+        const imgKey = `${key}-${index}`;
         const isSaved = !!bookmarkedArticles[key];
         const displayHeadline = item.title || item.headline || 'Breaking News';
         const displayTime = item.timeAgo || item.date || 'Today';
-        const displayImage =
-          item.image || 'https://via.placeholder.com/140x80';
+        const hasValidImage =
+          typeof item.image === 'string' &&
+          item.image.trim().length > 0 &&
+          !item.image.includes('via.placeholder.com') &&
+          !failedImages[imgKey];
 
         return (
           <TouchableOpacity
-            key={`${key}-${index}`}
+            key={imgKey}
             style={[
               styles.regularArticle,
               {
@@ -206,9 +213,12 @@ const RegularArticles: React.FC<RegularArticlesProps> = ({
 
             <View style={styles.imageContainer}>
               <Image
-                source={{ uri: displayImage }}
+                source={hasValidImage ? { uri: item.image } : FALLBACK_LOGO}
                 style={styles.regularImage}
-                resizeMode="cover"
+                resizeMode={hasValidImage ? 'cover' : 'contain'}
+                onError={() =>
+                  setFailedImages(prev => ({ ...prev, [imgKey]: true }))
+                }
               />
               <View style={styles.buttonsContainer}>
                 <TouchableOpacity
@@ -300,7 +310,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: hp(78),
     borderRadius: RADIUS.sm,
-    backgroundColor: '#1f1f1f',
+    backgroundColor: '#121318',
   },
   buttonsContainer: {
     flexDirection: 'row',

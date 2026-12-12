@@ -1,22 +1,33 @@
-import * as yup from 'yup';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Define validation schemas
-export const loginSchema = yup.object().shape({
-  email: yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
-  password: yup.string()
-    .min(6, "Password must be at least 6 characters")
-    .required("Password is required"),
-});
-
-
-export const SignupSchema = yup.object().shape({
-  username: yup.string().required('Username is required'),
-  email: yup.string().email('Invalid email address').required('Email is required'),
-  password: yup.string().min(8, 'Password must be at least 8 characters').required('Password is required'),
-  confirmPassword: yup
-    .string()
-    .oneOf([yup.ref('password')], 'Passwords must match')
-    .required('Confirm Password is required'),
-});
+export const validationRules = {
+  username: {
+    required: 'Full name is required',
+    validate: (val: string) =>
+      val.trim().length >= 2 || 'Name must be at least 2 characters',
+  },
+  email: {
+    required: 'Email is required',
+    validate: (val: string) =>
+      EMAIL_REGEX.test(val.trim()) || 'Enter a valid email address',
+  },
+  password: {
+    required: 'Password is required',
+    minLength: {
+      value: 8,
+      message: 'Password must be at least 8 characters',
+    },
+  },
+  loginPassword: {
+    required: 'Password is required',
+    minLength: {
+      value: 6,
+      message: 'Password must be at least 6 characters',
+    },
+  },
+  confirmPassword: (getPassword: () => string) => ({
+    required: 'Confirm password is required',
+    validate: (val: string) =>
+      val === getPassword() || 'Passwords must match',
+  }),
+};

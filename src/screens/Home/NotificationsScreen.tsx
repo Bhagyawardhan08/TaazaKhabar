@@ -10,7 +10,7 @@ import {
   Image,
   Platform,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useTheme } from '../../context/ThemeContext';
@@ -53,10 +53,10 @@ const NotificationsScreen = () => {
         apiService.getNewsHeadlines('trending'),
         getReadNotificationIds(),
       ]);
-      const readSet = new Set(readIds);
+      const readSet = new Set(readIds.map(String));
       const rawList = response?.headlines || response?.articles || [];
       const mapped: NewsArticle[] = rawList.map((item: any, idx: number) => {
-        const id = String(item.id || idx + 1);
+        const id = String(item.id || `notif-${idx + 1}`);
         return {
           id,
           title: item.title || 'Breaking News Alert',
@@ -95,11 +95,31 @@ const NotificationsScreen = () => {
     init();
   }, [loadNotifications]);
 
+  useFocusEffect(
+    useCallback(() => {
+      const syncReadState = async () => {
+        const readIds = await getReadNotificationIds();
+        const readSet = new Set(readIds.map(String));
+        setArticles(prev => {
+          if (prev.length === 0) return prev;
+          const updated = prev.map(item => ({
+            ...item,
+            read: item.read || readSet.has(String(item.id)),
+          }));
+          const remaining = updated.filter(a => !a.read).length;
+          setUnreadNotificationCount(remaining);
+          return updated;
+        });
+      };
+      syncReadState();
+    }, [])
+  );
+
   const handleNewsPress = async (article: NewsArticle) => {
-    await markNotificationsAsRead([article.id]);
+    await markNotificationsAsRead([String(article.id)]);
     setArticles(prev => {
       const updated = prev.map(item =>
-        item.id === article.id ? { ...item, read: true } : item
+        String(item.id) === String(article.id) ? { ...item, read: true } : item
       );
       const remaining = updated.filter(a => !a.read).length;
       setUnreadNotificationCount(remaining);
@@ -113,7 +133,7 @@ const NotificationsScreen = () => {
   };
 
   const handleMarkAllRead = async () => {
-    const allIds = articles.map(a => a.id);
+    const allIds = articles.map(a => String(a.id));
     await markNotificationsAsRead(allIds);
     await setUnreadNotificationCount(0);
     setArticles(prev => prev.map(item => ({ ...item, read: true })));

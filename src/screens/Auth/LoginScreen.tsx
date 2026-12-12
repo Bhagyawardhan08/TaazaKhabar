@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   StyleSheet,
   Image,
@@ -15,25 +14,40 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useForm } from 'react-hook-form';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { AuthFormField } from './components/AuthFormFields';
+import { validationRules } from '../../utils/validation';
 import { SPACING, FONT_SIZE, RADIUS } from '../../utils/layout';
 import { hp, wp, ms } from '../../utils/responsive';
+
+type LoginFormData = {
+  email: string;
+  password: string;
+};
+
+const MASTHEAD_FONT = Platform.OS === 'ios' ? 'Georgia' : 'serif';
 
 const LoginScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const { signInWithEmail, loginUser } = useAuth();
   const { colors, dark: isDark } = useTheme();
-
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(
-    null
-  );
   const [submitting, setSubmitting] = useState(false);
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>({
+    mode: 'onTouched',
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  });
 
   const navigateAfterAuth = () => {
     if (navigation.canGoBack()) {
@@ -43,18 +57,10 @@ const LoginScreen: React.FC = () => {
     }
   };
 
-  const handleEmailLogin = async () => {
-    if (!email.trim() || !password.trim()) {
-      Alert.alert(
-        'Required',
-        'Please enter your email and password, or continue as Demo Reader.'
-      );
-      return;
-    }
-
+  const handleEmailLogin = async (data: LoginFormData) => {
     try {
       setSubmitting(true);
-      await signInWithEmail(email.trim(), password);
+      await signInWithEmail(data.email.trim(), data.password);
       navigateAfterAuth();
     } catch (error: any) {
       Alert.alert(
@@ -76,9 +82,7 @@ const LoginScreen: React.FC = () => {
   };
 
   const sheetBg = isDark ? colors.background : '#FFFFFF';
-  const inputBg = isDark ? colors.card : '#F8FAFC';
   const defaultBorder = isDark ? 'rgba(255,255,255,0.12)' : '#E2E8F0';
-  const placeholderTint = isDark ? 'rgba(255,255,255,0.4)' : '#94A3B8';
 
   return (
     <View style={styles.root}>
@@ -97,7 +101,6 @@ const LoginScreen: React.FC = () => {
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          {/* Dark Obsidian-Crimson Hero Header */}
           <LinearGradient
             colors={['#070709', '#14080C', '#2B0B12']}
             start={{ x: 0.2, y: 0 }}
@@ -107,11 +110,7 @@ const LoginScreen: React.FC = () => {
             <SafeAreaView edges={['top']}>
               <View style={styles.topActionRow}>
                 <TouchableOpacity
-                  onPress={() =>
-                    navigation.canGoBack()
-                      ? navigation.goBack()
-                      : navigation.navigate('Profile')
-                  }
+                  onPress={navigateAfterAuth}
                   style={styles.closeBtn}
                   activeOpacity={0.75}
                 >
@@ -119,20 +118,20 @@ const LoginScreen: React.FC = () => {
                 </TouchableOpacity>
               </View>
 
-              {/* Icon Logo + Larger Text Logo */}
               <View style={styles.brandStage}>
-                <Image
-                  source={require('../../assets/images/Taaza_khabar.png')}
-                  style={styles.iconLogo}
-                  resizeMode="contain"
-                />
-                <View style={styles.textLogoPill}>
+                <View style={styles.iconWrapper}>
                   <Image
-                    source={require('../../assets/images/Taaza_khabar_text.png')}
-                    style={styles.textLogo}
-                    resizeMode="contain"
+                    source={require('../../assets/images/Taaza_khabar.png')}
+                    style={styles.iconLogo}
+                    resizeMode="cover"
                   />
                 </View>
+
+                <View style={styles.brandTextRow}>
+                  <Text style={styles.brandMainText}>Taaza</Text>
+                  <Text style={styles.brandAccentText}>Khabar</Text>
+                </View>
+
                 <Text style={styles.heroTagline}>
                   Real-time headlines &amp; breaking stories
                 </Text>
@@ -140,7 +139,6 @@ const LoginScreen: React.FC = () => {
             </SafeAreaView>
           </LinearGradient>
 
-          {/* Overlapping Curved Form Sheet */}
           <View style={[styles.formSheet, { backgroundColor: sheetBg }]}>
             <View style={styles.sheetHandle} />
 
@@ -153,134 +151,33 @@ const LoginScreen: React.FC = () => {
               </Text>
             </View>
 
-            {/* Email Field */}
-            <View style={styles.fieldBlock}>
-              <Text style={[styles.label, { color: colors.text }]}>
-                EMAIL ADDRESS
-              </Text>
-              <View
-                style={[
-                  styles.inputBox,
-                  {
-                    backgroundColor:
-                      focusedField === 'email'
-                        ? isDark
-                          ? colors.card
-                          : '#FFFFFF'
-                        : inputBg,
-                    borderColor:
-                      focusedField === 'email' ? colors.primary : defaultBorder,
-                    borderWidth: focusedField === 'email' ? 1.5 : 1,
-                  },
-                ]}
-              >
-                <View
-                  style={[
-                    styles.iconBadge,
-                    {
-                      backgroundColor:
-                        focusedField === 'email'
-                          ? `${colors.primary}15`
-                          : 'transparent',
-                    },
-                  ]}
-                >
-                  <Icon
-                    name="mail-outline"
-                    size={ms(17)}
-                    color={
-                      focusedField === 'email'
-                        ? colors.primary
-                        : placeholderTint
-                    }
-                  />
-                </View>
-                <TextInput
-                  style={[styles.input, { color: colors.text }]}
-                  placeholder="name@example.com"
-                  placeholderTextColor={placeholderTint}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  keyboardType="email-address"
-                  value={email}
-                  onChangeText={setEmail}
-                  onFocus={() => setFocusedField('email')}
-                  onBlur={() => setFocusedField(null)}
-                />
-              </View>
-            </View>
+            <AuthFormField
+              control={control}
+              name="email"
+              label="EMAIL ADDRESS"
+              icon="mail-outline"
+              placeholder="name@example.com"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              rules={validationRules.email}
+              error={errors.email}
+            />
 
-            {/* Password Field */}
-            <View style={styles.fieldBlock}>
-              <Text style={[styles.label, { color: colors.text }]}>
-                PASSWORD
-              </Text>
-              <View
-                style={[
-                  styles.inputBox,
-                  {
-                    backgroundColor:
-                      focusedField === 'password'
-                        ? isDark
-                          ? colors.card
-                          : '#FFFFFF'
-                        : inputBg,
-                    borderColor:
-                      focusedField === 'password'
-                        ? colors.primary
-                        : defaultBorder,
-                    borderWidth: focusedField === 'password' ? 1.5 : 1,
-                  },
-                ]}
-              >
-                <View
-                  style={[
-                    styles.iconBadge,
-                    {
-                      backgroundColor:
-                        focusedField === 'password'
-                          ? `${colors.primary}15`
-                          : 'transparent',
-                    },
-                  ]}
-                >
-                  <Icon
-                    name="lock-closed-outline"
-                    size={ms(17)}
-                    color={
-                      focusedField === 'password'
-                        ? colors.primary
-                        : placeholderTint
-                    }
-                  />
-                </View>
-                <TextInput
-                  style={[styles.input, { color: colors.text }]}
-                  placeholder="Enter your password"
-                  placeholderTextColor={placeholderTint}
-                  secureTextEntry={!showPassword}
-                  value={password}
-                  onChangeText={setPassword}
-                  onFocus={() => setFocusedField('password')}
-                  onBlur={() => setFocusedField(null)}
-                />
-                <TouchableOpacity
-                  onPress={() => setShowPassword(prev => !prev)}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                  style={styles.eyeBtn}
-                >
-                  <Icon
-                    name={showPassword ? 'eye-off-outline' : 'eye-outline'}
-                    size={ms(19)}
-                    color={placeholderTint}
-                  />
-                </TouchableOpacity>
-              </View>
-            </View>
+            <AuthFormField
+              control={control}
+              name="password"
+              label="PASSWORD"
+              icon="lock-closed-outline"
+              placeholder="Enter your password"
+              isPassword
+              autoCapitalize="none"
+              rules={validationRules.loginPassword}
+              error={errors.password}
+            />
 
-            {/* Gradient Sign In Button */}
             <TouchableOpacity
-              onPress={handleEmailLogin}
+              onPress={handleSubmit(handleEmailLogin)}
               disabled={submitting}
               activeOpacity={0.88}
               style={styles.ctaWrapper}
@@ -307,7 +204,6 @@ const LoginScreen: React.FC = () => {
               </LinearGradient>
             </TouchableOpacity>
 
-            {/* Divider */}
             <View style={styles.dividerRow}>
               <View
                 style={[styles.dividerLine, { backgroundColor: defaultBorder }]}
@@ -320,7 +216,6 @@ const LoginScreen: React.FC = () => {
               />
             </View>
 
-            {/* Demo Reader CTA */}
             <TouchableOpacity
               style={[
                 styles.demoBtn,
@@ -344,7 +239,6 @@ const LoginScreen: React.FC = () => {
               </Text>
             </TouchableOpacity>
 
-            {/* Footer Link */}
             <View style={styles.footerRow}>
               <Text style={[styles.footerText, { color: colors.text }]}>
                 Don&apos;t have an account?{' '}
@@ -397,30 +291,39 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: hp(2),
   },
-  iconLogo: {
-    width: wp(76),
-    height: wp(76),
+  iconWrapper: {
+    width: wp(72),
+    height: wp(72),
+    borderRadius: ms(20),
+    overflow: 'hidden',
     marginBottom: hp(10),
   },
-  textLogoPill: {
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: wp(20),
-    paddingVertical: hp(7),
-    borderRadius: RADIUS.pill,
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+  iconLogo: {
+    width: '100%',
+    height: '100%',
   },
-  textLogo: {
-    width: wp(220),
-    height: hp(38),
+  brandTextRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  brandMainText: {
+    fontFamily: MASTHEAD_FONT,
+    color: '#FFFFFF',
+    fontSize: ms(28),
+    fontWeight: '800',
+    letterSpacing: -0.5,
+  },
+  brandAccentText: {
+    fontFamily: MASTHEAD_FONT,
+    color: '#EF4444',
+    fontSize: ms(28),
+    fontWeight: '800',
+    letterSpacing: -0.5,
   },
   heroTagline: {
     color: 'rgba(255,255,255,0.75)',
     fontSize: FONT_SIZE.xs,
-    marginTop: hp(10),
+    marginTop: hp(8),
     letterSpacing: 0.3,
   },
   formSheet: {
@@ -452,41 +355,6 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: FONT_SIZE.xs,
     opacity: 0.6,
-  },
-  fieldBlock: {
-    marginBottom: hp(14),
-  },
-  label: {
-    fontSize: ms(10.5),
-    fontWeight: '800',
-    letterSpacing: 0.7,
-    opacity: 0.65,
-    marginBottom: hp(6),
-    marginLeft: wp(2),
-  },
-  inputBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: ms(14),
-    paddingHorizontal: wp(10),
-    height: hp(50),
-  },
-  iconBadge: {
-    width: wp(32),
-    height: wp(32),
-    borderRadius: ms(9),
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: wp(8),
-  },
-  input: {
-    flex: 1,
-    fontSize: FONT_SIZE.sm,
-    fontWeight: '500',
-    paddingVertical: 0,
-  },
-  eyeBtn: {
-    paddingHorizontal: wp(4),
   },
   ctaWrapper: {
     marginTop: hp(6),

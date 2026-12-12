@@ -1,29 +1,33 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   StyleSheet,
   View,
   Text,
   Image,
   TouchableOpacity,
-  ScrollView,
+  FlatList,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTheme } from '../../../context/ThemeContext';
 import { SPACING, FONT_SIZE, RADIUS } from '../../../utils/layout';
 import { hp, wp, ms } from '../../../utils/responsive';
 
-interface TopPick {
+const FALLBACK_LOGO = require('../../../assets/images/Taaza_khabar.png');
+
+export interface StoryPick {
   id: number | string;
-  category: string;
+  category?: string;
   headline?: string;
   title?: string;
-  image: string;
+  image?: string;
   url?: string;
+  timeAgo?: string;
+  date?: string;
 }
 
 interface TopPicksProps {
-  topPicks: TopPick[];
-  onPickPress?: (id: any, url?: string) => void;
+  topPicks: StoryPick[];
+  onPickPress?: (id: any, url?: string, item?: StoryPick) => void;
 }
 
 const TopPicksCarousel: React.FC<TopPicksProps> = ({
@@ -31,6 +35,11 @@ const TopPicksCarousel: React.FC<TopPicksProps> = ({
   onPickPress = () => {},
 }) => {
   const theme = useTheme();
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const stories = useMemo(() => {
+    return (topPicks || []).filter(item => item?.title || item?.headline);
+  }, [topPicks]);
 
   const styles = useMemo(
     () =>
@@ -61,7 +70,7 @@ const TopPicksCarousel: React.FC<TopPicksProps> = ({
           color: theme.colors.text,
           letterSpacing: 0.2,
         },
-        scrollContent: {
+        listContent: {
           paddingHorizontal: SPACING.screenPadding,
           gap: wp(12),
         },
@@ -70,25 +79,20 @@ const TopPicksCarousel: React.FC<TopPicksProps> = ({
           height: hp(260),
           borderRadius: RADIUS.md,
           overflow: 'hidden',
-          backgroundColor: '#1a1a1a',
+          backgroundColor: '#121318',
         },
         image: {
           width: '100%',
           height: '100%',
-          resizeMode: 'cover',
         },
         gradientOverlay: {
           position: 'absolute',
           left: 0,
           right: 0,
           bottom: 0,
-          height: '58%',
-        },
-        textOverlay: {
-          position: 'absolute',
-          bottom: hp(12),
-          left: wp(12),
-          right: wp(12),
+          height: '62%',
+          justifyContent: 'flex-end',
+          padding: wp(12),
         },
         category: {
           fontSize: FONT_SIZE.xs,
@@ -100,12 +104,16 @@ const TopPicksCarousel: React.FC<TopPicksProps> = ({
         headline: {
           fontSize: FONT_SIZE.sm,
           fontWeight: '700',
-          color: '#fff',
+          color: '#FFFFFF',
           lineHeight: ms(19),
         },
       }),
     [theme]
   );
+
+  if (stories.length === 0) {
+    return null;
+  }
 
   return (
     <View style={styles.container}>
@@ -114,44 +122,51 @@ const TopPicksCarousel: React.FC<TopPicksProps> = ({
         <Text style={styles.sectionTitle}>Top Picks</Text>
       </View>
 
-      <ScrollView
+      <FlatList
+        data={stories}
         horizontal
+        keyExtractor={(item, index) => `top-pick-${item.id}-${index}`}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-        removeClippedSubviews={false}
-      >
-        {topPicks.map((item: TopPick, index: number) => {
-          const displayTitle = item.title || item.headline || 'Trending Story';
+        contentContainerStyle={styles.listContent}
+        renderItem={({ item, index }) => {
+          const itemKey = `${item.id}-${index}`;
+          const displayTitle = item.title || item.headline || '';
           const displayCategory = (item.category || 'TOP PICK').toUpperCase();
+          const hasValidUri =
+            typeof item.image === 'string' &&
+            item.image.trim().length > 0 &&
+            !item.image.includes('via.placeholder.com') &&
+            !failedImages[itemKey];
 
           return (
             <TouchableOpacity
-              key={`${item.id}-${index}`}
               style={styles.card}
-              onPress={() => onPickPress(item.id, item.url)}
+              onPress={() => onPickPress(item.id, item.url, item)}
               activeOpacity={0.9}
             >
               <Image
-                source={{
-                  uri: item.image || 'https://via.placeholder.com/200x300',
-                }}
+                source={hasValidUri ? { uri: item.image } : FALLBACK_LOGO}
                 style={styles.image}
+                resizeMode={hasValidUri ? 'cover' : 'contain'}
                 fadeDuration={0}
+                onError={() =>
+                  setFailedImages(prev => ({ ...prev, [itemKey]: true }))
+                }
               />
+
               <LinearGradient
-                colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.9)']}
+                colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.92)']}
                 style={styles.gradientOverlay}
-              />
-              <View style={styles.textOverlay}>
+              >
                 <Text style={styles.category}>{displayCategory}</Text>
                 <Text style={styles.headline} numberOfLines={3}>
                   {displayTitle}
                 </Text>
-              </View>
+              </LinearGradient>
             </TouchableOpacity>
           );
-        })}
-      </ScrollView>
+        }}
+      />
     </View>
   );
 };

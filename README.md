@@ -8,7 +8,7 @@ A cross-platform React Native news and short-video application supporting **Engl
 - **Short Video News Reels:** Vertical paged video feed with playback speed controls (`1x` – `2x`), seek bar, and link sharing.
 - **Real-Time Alert Tracking:** Persistent unread notification counters and mark-as-read state across sessions.
 - **Resilient Offline Fallback:** Graceful static JSON fallback when network requests stall or fail.
-- **Authentication:** Email/OTP verification flow powered by Appwrite.
+- **Authentication:** Email verification flow powered by Appwrite.
 
 ## Tech Stack
 - **Framework:** React Native `0.78.2` + TypeScript

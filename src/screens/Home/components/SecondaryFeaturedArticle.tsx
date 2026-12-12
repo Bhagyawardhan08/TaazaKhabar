@@ -17,8 +17,10 @@ import {
 } from '../../../utils/layout';
 import { hp, wp, ms } from '../../../utils/responsive';
 
+const FALLBACK_LOGO = require('../../../assets/images/Taaza_khabar.png');
+
 interface Article {
-  id: number;
+  id: number | string;
   image: string;
   category: string;
   timeAgo?: string;
@@ -33,7 +35,7 @@ interface Article {
 interface SecondaryFeaturedArticleProps {
   article?: any;
   newsId?: number;
-  onPress?: (id: number, url?: string) => void;
+  onPress?: (id: number | string, url?: string) => void;
 }
 
 const SecondaryFeaturedArticle: React.FC<SecondaryFeaturedArticleProps> = ({
@@ -43,10 +45,15 @@ const SecondaryFeaturedArticle: React.FC<SecondaryFeaturedArticleProps> = ({
   const theme = useTheme();
   const [fetchedArticle, setFetchedArticle] = useState<Article | null>(null);
   const [loading, setLoading] = useState(!propArticle);
+  const [imgError, setImgError] = useState(false);
 
-  const handlePress = (id: number, url?: string) => {
+  const handlePress = (id: number | string, url?: string) => {
     if (onPress) onPress(id, url);
   };
+
+  useEffect(() => {
+    setImgError(false);
+  }, [propArticle]);
 
   useEffect(() => {
     if (propArticle) {
@@ -92,11 +99,14 @@ const SecondaryFeaturedArticle: React.FC<SecondaryFeaturedArticleProps> = ({
   if (!activeArticle) return null;
 
   const displayTitle =
-    activeArticle.title || activeArticle.headline || 'Breaking News';
+    activeArticle.title || activeArticle.headline || 'Top Story';
   const displayTime = activeArticle.timeAgo || activeArticle.date || 'Today';
-  const displayImage =
-    activeArticle.image || 'https://via.placeholder.com/800x600';
   const displayCategory = activeArticle.category || 'News';
+  const hasValidImage =
+    typeof activeArticle.image === 'string' &&
+    activeArticle.image.trim().length > 0 &&
+    !activeArticle.image.includes('via.placeholder.com') &&
+    !imgError;
 
   return (
     <TouchableOpacity
@@ -111,9 +121,10 @@ const SecondaryFeaturedArticle: React.FC<SecondaryFeaturedArticleProps> = ({
       onPress={() => handlePress(activeArticle.id, activeArticle.url)}
     >
       <Image
-        source={{ uri: displayImage }}
+        source={hasValidImage ? { uri: activeArticle.image } : FALLBACK_LOGO}
         style={styles.secondaryImage}
-        resizeMode="cover"
+        resizeMode={hasValidImage ? 'cover' : 'contain'}
+        onError={() => setImgError(true)}
       />
       <View style={styles.secondaryArticleContent}>
         <View style={styles.liveIndicatorContainer}>
@@ -167,7 +178,7 @@ const styles = StyleSheet.create({
     height: CARD_HEIGHT.secondaryFeatured,
     borderRadius: RADIUS.sm,
     marginBottom: hp(10),
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#121318',
   },
   secondaryArticleContent: {
     paddingBottom: hp(14),
