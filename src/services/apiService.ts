@@ -488,7 +488,64 @@ export const apiService = {
     }
   },
 
-  getVideoNews: async (): Promise<any> => {
+getVideoNews: async (): Promise<any> => {
+    const soundEnabledClips = [
+      {
+        id: 'sound-news-1',
+        title: 'BREAKING TECH & AI BRIEFING',
+        description: 'Latest AI & Tech headlines — TaazaKhabar Desk',
+        thumbnailUrl:
+          'https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600',
+        thumbnail:
+          'https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600',
+        videoUrl:
+          'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        duration: 15,
+        publishedAt: new Date().toISOString(),
+        categoryId: '1',
+        categoryName: 'Technology',
+        viewCount: 3420,
+        likeCount: 410,
+        tags: ['Tech', 'AI', 'News'],
+      },
+      {
+        id: 'sound-news-2',
+        title: 'GLOBAL & NATIONAL HEADLINES',
+        description: 'Top stories from around the world — TaazaKhabar Desk',
+        thumbnailUrl:
+          'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=600',
+        thumbnail:
+          'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=600',
+        videoUrl:
+          'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        duration: 15,
+        publishedAt: new Date().toISOString(),
+        categoryId: '1',
+        categoryName: 'World',
+        viewCount: 2890,
+        likeCount: 320,
+        tags: ['World', 'Trending', 'Headlines'],
+      },
+      {
+        id: 'sound-news-3',
+        title: 'AUTO & INNOVATION SPOTLIGHT',
+        description: 'Next-gen mobility & EV updates — TaazaKhabar Desk',
+        thumbnailUrl:
+          'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600',
+        thumbnail:
+          'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600',
+        videoUrl:
+          'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+        duration: 47,
+        publishedAt: new Date().toISOString(),
+        categoryId: '1',
+        categoryName: 'Business',
+        viewCount: 4150,
+        likeCount: 510,
+        tags: ['Auto', 'Business', 'EV'],
+      },
+    ];
+
     try {
       const randomPage = Math.floor(Math.random() * 10) + 1;
       const response = await axios.get(PIXABAY_BASE_URL, {
@@ -510,52 +567,56 @@ export const apiService = {
 
       const selectedHits = verticalHits.length > 0 ? verticalHits : hits;
 
-      const videos = selectedHits
-        .map((item: any, idx: number) => {
-          const cleanTag = (item.tags || '')
-            .split(',')
-            .map((t: string) => t.trim())
-            .find((t: string) => t.length > 2 && !/^\d+[pk]?$/i.test(t));
+      const pixabayVideos = selectedHits.map((item: any, idx: number) => {
+        const cleanTag = (item.tags || '')
+          .split(',')
+          .map((t: string) => t.trim())
+          .find((t: string) => t.length > 2 && !/^\d+[pk]?$/i.test(t));
 
-          return {
-            id: String(item.id || idx + 1),
-            title: cleanTag
-              ? `${cleanTag.toUpperCase()} Update`
-              : 'Trending News Video',
-            description: `Video by ${item.user || 'TaazaKhabar Desk'}`,
-            thumbnailUrl:
-              item.videos?.small?.thumbnail ||
-              item.videos?.medium?.thumbnail ||
-              item.videos?.tiny?.thumbnail ||
-              '',
-            thumbnail:
-              item.videos?.small?.thumbnail ||
-              item.videos?.medium?.thumbnail ||
-              item.videos?.tiny?.thumbnail ||
-              '',
-            videoUrl:
-              item.videos?.small?.url ||
-              item.videos?.medium?.url ||
-              item.videos?.tiny?.url ||
-              '',
-            duration: item.duration || 20,
-            publishedAt: new Date().toISOString(),
-            categoryId: '1',
-            categoryName: 'Trending',
-            viewCount: item.views || 1000,
-            likeCount: item.likes || 100,
-            tags: item.tags
-              ? item.tags.split(',').map((t: string) => t.trim())
-              : ['News'],
-          };
-        })
-        .sort(() => Math.random() - 0.5);
+        return {
+          id: String(item.id || idx + 1),
+          title: cleanTag
+            ? `${cleanTag.toUpperCase()} Update`
+            : 'Trending News Video',
+          description: `Video by ${item.user || 'TaazaKhabar Desk'}`,
+          thumbnailUrl:
+            item.videos?.small?.thumbnail ||
+            item.videos?.medium?.thumbnail ||
+            item.videos?.tiny?.thumbnail ||
+            '',
+          thumbnail:
+            item.videos?.small?.thumbnail ||
+            item.videos?.medium?.thumbnail ||
+            item.videos?.tiny?.thumbnail ||
+            '',
+          videoUrl:
+            item.videos?.small?.url ||
+            item.videos?.medium?.url ||
+            item.videos?.tiny?.url ||
+            '',
+          duration: item.duration || 20,
+          publishedAt: new Date().toISOString(),
+          categoryId: '1',
+          categoryName: 'Trending',
+          viewCount: item.views || 1000,
+          likeCount: item.likes || 100,
+          tags: item.tags
+            ? item.tags.split(',').map((t: string) => t.trim())
+            : ['News'],
+        };
+      });
 
-      const finalVideos = videos.length > 0 ? videos : getFallbackVideos();
+      // Pehli reel sound-enabled rakhi hai taaki open karte hi audio aur timer dono test hon
+      const shuffledPixabay = pixabayVideos.sort(() => Math.random() - 0.5);
+      const finalVideos =
+        shuffledPixabay.length > 0
+          ? [soundEnabledClips[0], ...shuffledPixabay.slice(0, 6), soundEnabledClips[1], ...shuffledPixabay.slice(6, 12), soundEnabledClips[2]]
+          : [...soundEnabledClips, ...getFallbackVideos()];
+
       return { status: true, videos: finalVideos, data: finalVideos };
     } catch {
-      console.warn('Pixabay video fetch failed, using local videoData.json');
-      const fallback = getFallbackVideos();
+      console.warn('Pixabay video fetch failed, using fallback videos');
+      const fallback = [...soundEnabledClips, ...getFallbackVideos()];
       return { status: true, videos: fallback, data: fallback };
     }
   },

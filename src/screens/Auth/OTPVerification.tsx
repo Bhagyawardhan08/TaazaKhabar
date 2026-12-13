@@ -16,6 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useToast } from 'react-native-toast-notifications';
 import LinearGradient from 'react-native-linear-gradient';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useAuth } from '../../context/AuthContext';
@@ -37,7 +38,8 @@ const MASTHEAD_FONT = Platform.OS === 'ios' ? 'Georgia' : 'serif';
 const SignUpScreen = () => {
   const navigation = useNavigation<any>();
   const { t } = useTranslation();
-  const { signUpWithEmail } = useAuth();
+  const toast = useToast();
+  const { signUpWithEmail, logout } = useAuth();
   const { colors, dark: isDark } = useTheme();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -56,6 +58,14 @@ const SignUpScreen = () => {
     },
   });
 
+  const handleBack = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      navigation.navigate('Login');
+    }
+  };
+
   const onSubmit = async (data: SignupFormData) => {
     try {
       setIsLoading(true);
@@ -64,13 +74,17 @@ const SignUpScreen = () => {
         data.password,
         data.username.trim()
       );
-      navigation.navigate('Profile');
+      await logout();
+      toast.show('Account created successfully! Please sign in.', {
+        type: 'success',
+      });
+      navigation.replace('Login');
     } catch (error: any) {
-      Alert.alert(
-        'Signup Failed',
+      const errMsg =
         error?.message ||
-          'Could not create account. Password must be at least 8 characters.'
-      );
+        'Could not create account. Password must be at least 8 characters.';
+      toast.show(errMsg, { type: 'danger' });
+      Alert.alert('Signup Failed', errMsg);
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +118,7 @@ const SignUpScreen = () => {
             <SafeAreaView edges={['top']}>
               <View style={styles.topActionRow}>
                 <TouchableOpacity
-                  onPress={() => navigation.goBack()}
+                  onPress={handleBack}
                   style={styles.backBtn}
                   activeOpacity={0.75}
                 >

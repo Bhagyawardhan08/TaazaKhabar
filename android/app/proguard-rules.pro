@@ -8,3 +8,6 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+-dontwarn io.netty.util.internal.Hidden$NettyBlockHoundIntegration
+-dontwarn reactor.blockhound.**

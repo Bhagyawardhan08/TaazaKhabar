@@ -17,6 +17,7 @@ interface VideoItemProps {
     category: string;
     channelTitle: string;
     thumbnail: string;
+    duration?: number;
   };
   index: number;
   currentIndex: number;
@@ -74,8 +75,10 @@ const VideoItem: React.FC<VideoItemProps> = ({
   useEffect(() => {
     if (!isActive) {
       setPlaybackRate(1);
+    } else if (duration <= 0 && item.duration && item.duration > 0) {
+      setDuration(item.duration);
     }
-  }, [isActive]);
+  }, [isActive, duration, item.duration, setDuration]);
 
   const handleForward = () => {
     if (videoRef.current) {
@@ -99,27 +102,36 @@ const VideoItem: React.FC<VideoItemProps> = ({
         playbackRate={playbackRate}
         videoRef={videoRef}
         onProgress={(data) => {
-          if (isActive) {
-            const effectiveDuration =
-              duration > 0
-                ? duration
-                : data.seekableDuration > 0
-                ? data.seekableDuration
-                : data.playableDuration;
+          if (!isActive) return;
 
-            if (duration <= 0 && effectiveDuration > 0) {
-              setDuration(effectiveDuration);
-            }
+          const effectiveDuration =
+            duration > 0
+              ? duration
+              : data.seekableDuration > 0
+              ? data.seekableDuration
+              : data.playableDuration > 0
+              ? data.playableDuration
+              : item.duration || 0;
 
-            setCurrentTime(data.currentTime);
-            if (effectiveDuration > 0) {
-              setProgress(data.currentTime / effectiveDuration);
-            }
+          if (duration <= 0 && effectiveDuration > 0) {
+            setDuration(effectiveDuration);
+          }
+
+          const safeCurrent = Math.max(0, data.currentTime || 0);
+          setCurrentTime(safeCurrent);
+
+          if (effectiveDuration > 0) {
+            setProgress(Math.min(1, safeCurrent / effectiveDuration));
           }
         }}
         onLoad={(data) => {
-          if (isActive && data.duration > 0) {
-            setDuration(data.duration);
+          if (!isActive) return;
+          const loadedDur =
+            data?.duration && data.duration > 0
+              ? data.duration
+              : item.duration || 0;
+          if (loadedDur > 0) {
+            setDuration(loadedDur);
           }
         }}
       />
@@ -183,4 +195,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default React.memo(VideoItem);
+export default VideoItem;

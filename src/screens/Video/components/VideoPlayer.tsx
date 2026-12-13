@@ -51,6 +51,9 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
         style={styles.videoPlayer}
         resizeMode="cover"
         paused={paused}
+        muted={false}
+        volume={1.0}
+        ignoreSilentSwitch="ignore"
         rate={playbackRate}
         onProgress={onProgress}
         onLoad={(data) => {
